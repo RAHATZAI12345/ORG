@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="اوریجن آف نالج انسٹیٹیوٹ — 2000 سے تعلیم، تربیت اور کردار سازی کا مرکز۔ ہمارے مشن، وژن اور تاریخ کے بارے میں جانیں۔">
+    <title>اوریجن آف نالج انسٹیٹیوٹ — ہمارے بارے میں</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- NProgress for Top Loading Bar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'AlQalam Taj Nastaleeq Regular';
+            src: url('Fonts/AlQalam Taj Nastaleeq Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ══════════════════════════════════════════════
+   ماسٹر ڈیزائن سسٹم — بدلنا منع ہے
+   ══════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0d0d0d;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #f5f5f5;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-glow-strong: rgba(99, 102, 241, 0.3);
+            --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #6366f1);
+            --gradient-text: linear-gradient(135deg, #c7d2fe, #a78bfa, #6366f1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px var(--accent-glow);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ══════════ NProgress Custom Styling ══════════ */
+        #nprogress .bar {
+            background: var(--accent-light) !important;
+            height: 3px !important;
+            z-index: 20000 !important;
+        }
+
+        #nprogress .peg {
+            box-shadow: 0 0 10px var(--accent-light), 0 0 5px var(--accent-light) !important;
+        }
+
+        #nprogress .spinner {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', 'AlQalam Taj Nastaleeq Regular', 'Noto Nastaliq Urdu', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            direction: rtl;
+            cursor: none;
+        }
+
+        /* ══════════════════════════════════════════════
+           کسٹم کرسر (Custom Cursor)
+           ══════════════════════════════════════════════ */
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .custom-cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, border-color 0.3s, border-width 0.3s, background-color 0.3s;
+        }
+
+        body.cursor-hover .custom-cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        body.cursor-hover .custom-cursor-outline {
+            width: 65px;
+            height: 65px;
+            border-color: rgba(255, 255, 255, 0.4);
+            border-width: 1px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+        }
+
+        @media (max-width: 1024px) {
+
+            .custom-cursor-dot,
+            .custom-cursor-outline {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        a,
+        button,
+        .card,
+        .team-card,
+        .value-card,
+        .nav-logo,
+        .nav-center a,
+        .btn-primary,
+        .btn-secondary {
+            cursor: none;
+        }
+
+        /* سکرول پروگریس */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            z-index: 10000;
+            box-shadow: 0 0 10px var(--accent-glow-strong);
+        }
+
+        /* ══════════════════════════════════════════════
+   ٹاپ یوٹلیٹی بار
+   ══════════════════════════════════════════════ */
+        .top-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            direction: ltr;
+        }
+
+        .top-bar-right,
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .top-bar a:hover {
+            color: var(--accent-light);
+        }
+
+        .top-bar .separator {
+            width: 1px;
+            height: 14px;
+            background: var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+   مین نیویگیشن
+   ══════════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 36px;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+            padding: 12px 60px;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+            text-decoration: none;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-fast);
+            padding: 8px 0;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-center a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-center a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-center a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-search-btn {
+            background: none;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            font-size: 1rem;
+        }
+
+        .nav-search-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-login-btn {
+            padding: 8px 20px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .nav-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(5, 5, 5, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-light);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ══════════════════════════════════════════════
+   بٹنز
+   ══════════════════════════════════════════════ */
+        .btn-primary {
+            padding: 16px 36px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow), var(--shadow-md);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-secondary {
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-glass);
+            transform: translateY(-3px);
+        }
+
+        /* ══════════════════════════════════════════════
+   پیج ہیرو (اندرونی صفحات کے لیے)
+   ══════════════════════════════════════════════ */
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero .hero-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .page-hero .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent);
+            top: 10%;
+            right: 20%;
+        }
+
+        .page-hero .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: #8b5cf6;
+            bottom: 15%;
+            left: 15%;
+            animation-delay: -5s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(40px, 10px) scale(1.05);
+            }
+        }
+
+        .page-hero .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .page-hero .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.2s forwards;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-light);
+        }
+
+        .breadcrumb .sep {
+            color: var(--text-muted);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s 0.4s forwards;
+        }
+
+        .page-hero h1 .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero p {
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+   عام سیکشنز
+   ══════════════════════════════════════════════ */
+        .section {
+            padding: 120px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.9;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        .section-header.center .section-desc {
+            margin: 0 auto;
+        }
+
+        .section-header.center .section-label {
+            justify-content: center;
+        }
+
+        /* ══════════════════════════════════════════════
+   مشن، وژن، اقدار سیکشن
+   ══════════════════════════════════════════════ */
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .mvv-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 48px 36px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mvv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .mvv-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mvv-card:hover::before {
+            opacity: 1;
+        }
+
+        .mvv-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .mvv-card:hover .mvv-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .mvv-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .mvv-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+
+        /* ══════════════════════════════════════════════
+   تعارف سیکشن (تصویر + متن)
+   ══════════════════════════════════════════════ */
+        .about-intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image-box {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+        }
+
+        .about-image-box::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: -15px;
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-lg);
+            opacity: 0.2;
+            filter: blur(40px);
+        }
+
+        .about-text-content h3 {
+            font-size: 1.1rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .about-text-content p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            padding: 10px 14px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            transition: var(--transition-fast);
+        }
+
+        .highlight-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card);
+        }
+
+        .highlight-item .check {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* ══════════════════════════════════════════════
+   پرنسپل / بانی کا پیغام
+   ══════════════════════════════════════════════ */
+        .message-section-bg {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .message-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .message-photo {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            aspect-ratio: 3/4;
+            position: relative;
+        }
+
+        .message-photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+        }
+
+        .message-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+
+        .message-content blockquote {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            line-height: 2.2;
+            padding-right: 24px;
+            border-right: 3px solid var(--accent);
+            margin-bottom: 24px;
+            font-style: italic;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+            position: relative;
+        }
+
+        .message-content blockquote::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--accent);
+            line-height: 0;
+            position: absolute;
+            top: 30px;
+            right: -20px;
+            opacity: 0.3;
+            font-style: normal;
+        }
+
+        .message-content p {
+            color: var(--text-secondary);
+            line-height: 2;
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+        }
+
+        .message-signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .message-signature .name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .message-signature .title {
+            font-size: 0.88rem;
+            color: var(--accent-light);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .message-signature .experience {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ══════════════════════════════════════════════
+   تاریخ اور سنگ میل (Timeline)
+   ══════════════════════════════════════════════ */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 2px;
+            background: var(--border-subtle);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) {
+            text-align: right;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: 50%;
+            transform: translateX(50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg-primary);
+            z-index: 2;
+            box-shadow: 0 0 0 4px var(--accent-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(50%) scale(1.3);
+            box-shadow: 0 0 0 8px var(--accent-glow-strong);
+        }
+
+        .timeline-content {
+            width: calc(50% - 40px);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-content:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            padding: 4px 14px;
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .timeline-spacer {
+            width: calc(50% - 40px);
+        }
+
+        /* ══════════════════════════════════════════════
+   انتظامی ٹیم
+   ══════════════════════════════════════════════ */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .team-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-card:hover::before {
+            opacity: 1;
+        }
+
+        .team-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 20px;
+            font-weight: 700;
+            color: white;
+            transition: var(--transition-smooth);
+            border: 3px solid transparent;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.08);
+            border-color: var(--accent-glow-strong);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .team-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .team-card .team-role {
+            font-size: 0.82rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .team-card .team-qual {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ══════════════════════════════════════════════
+   اقدار (Values)
+   ══════════════════════════════════════════════ */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .value-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: var(--transition-smooth);
+        }
+
+        .value-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-icon {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .value-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .value-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ══════════════════════════════════════════════
+   شعار / لوگو سیکشن
+   ══════════════════════════════════════════════ */
+        .motto-section {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motto-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 80px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motto-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-glow), transparent, var(--accent-glow), transparent);
+            animation: rotateBorder 10s linear infinite;
+            opacity: 0.2;
+        }
+
+        @keyframes rotateBorder {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .motto-box>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .motto-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 30px;
+            color: white;
+            font-weight: 900;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .motto-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 800;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .motto-meaning {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ══════════════════════════════════════════════
+   اعداد و شمار
+   ══════════════════════════════════════════════ */
+        .stats-section {
+            padding: 100px 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section .stats-bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ══════════════════════════════════════════════
+   CTA سیکشن
+   ══════════════════════════════════════════════ */
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 80px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-glow), transparent, var(--accent-glow), transparent);
+            animation: rotateBorder 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        .cta-box>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ══════════════════════════════════════════════
+   فوٹر
+   ══════════════════════════════════════════════ */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 60px 40px;
+            background: var(--bg-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-about .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .footer-about p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            background: var(--accent-glow);
+        }
+
+        .footer-column h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-column ul a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-column ul a:hover {
+            color: var(--text-primary);
+            padding-right: 6px;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ══════════════════════════════════════════════
+           گلوئنگ گلوبل بٹنز (Sticky Apply & Back to Top)
+           ══════════════════════════════════════════════ */
+        .sticky-apply-btn {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) translateX(calc(100% - 40px));
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px 12px 16px;
+            border-radius: 30px 0 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: -5px 0 20px rgba(99, 102, 241, 0.4);
+            z-index: 999;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+        }
+
+        .sticky-apply-btn:hover {
+            transform: translateY(-50%) translateX(0);
+            box-shadow: -8px 0 30px rgba(99, 102, 241, 0.6);
+            padding-right: 30px;
+        }
+
+        .sticky-apply-icon {
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* ══════════════════════════════════════════════
+   Scroll Reveal
+   ══════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(var(--reveal-dist, 40px));
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* ══════════════════════════════════════════════
+   ریسپانسو
+   ══════════════════════════════════════════════ */
+        @media (max-width:1024px) {
+            .mvv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width:768px) {
+            .top-bar {
+                display: none;
+            .navbar {
+                top: 0;
+            }
+
+            .navbar {
+                top: 0;
+            }
+
+            }
+
+            .navbar {
+                padding: 16px 24px;
+            }
+
+            .navbar.scrolled {
+                padding: 10px 24px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .nav-actions .nav-search-btn {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: 80px 24px;
+            }
+
+            .about-intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .message-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-section {
+                padding: 80px 24px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .motto-box {
+                padding: 50px 24px;
+            }
+
+            .cta-box {
+                padding: 50px 24px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer {
+                padding: 60px 24px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            /* ٹائم لائن موبائل */
+            .timeline::before {
+                right: 20px;
+                transform: none;
+            }
+
+            .timeline-dot {
+                right: 20px;
+                transform: none;
+            }
+
+            .timeline-item:hover .timeline-dot {
+                transform: scale(1.3);
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                text-align: right;
+            }
+
+            .timeline-content {
+                width: calc(100% - 50px);
+            }
+
+            .timeline-spacer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- کسٹم کرسر ایلیمنٹس -->
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+    <div class="custom-cursor-outline" id="cursorOutline"></div>
+
+    <!-- سکرول پروگریس بار -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- موبائل مینیو -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="menuClose">✕</button>
+        <a href="index.html">🏠 ہوم</a>
+        <a href="about.html">📖 ہمارے بارے میں</a>
+        <a href="admissions.html">📝 داخلے</a>
+        <a href="academics.html">🎓 تعلیمی پروگرام</a>
+        <a href="faculty.html">👨‍🏫 اساتذہ</a>
+        <a href="facilities.html">🏊 سہولیات</a>
+        <a href="gallery.html">🖼️ گیلری</a>
+        <a href="news.html">📰 خبریں</a>
+        <a href="results.html">🏆 نتائج</a>
+        <a href="contact.html">📞 رابطہ</a>
+        <a href="login.html" style="color:var(--accent-light);">🔐 لاگ ان</a>
+    </div>
+
+    <!-- ٹاپ بار -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <a href="tel:+923001234567">📞 0300-1234567</a>
+            <span class="separator"></span>
+            <a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a>
+            <span class="separator"></span>
+            <span>🕐 Mon-Sat: 8:00 AM - 2:00 PM</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">Facebook</a>
+            <a href="#">YouTube</a>
+            <a href="#">WhatsApp</a>
+            <span class="separator"></span>
+            <a href="#">English</a> | <a href="#" style="color:var(--accent-light);">اردو</a>
+        </div>
+    </div>
+
+    <!-- نیویگیشن -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">اوریجن آف نالج انسٹیٹیوٹ</a>
+        <ul class="nav-center">
+            <li><a href="index.html">ہوم</a></li>
+            <li><a href="about.html" class="active">ہمارے بارے میں</a></li>
+            <li><a href="admissions.html">داخلے</a></li>
+            <li><a href="academics.html">تعلیمی پروگرام</a></li>
+            <li><a href="faculty.html">اساتذہ</a></li>
+            <li><a href="facilities.html">سہولیات</a></li>
+            <li><a href="gallery.html">گیلری</a></li>
+            <li><a href="news.html">خبریں</a></li>
+            <li><a href="results.html">نتائج</a></li>
+            <li><a href="contact.html">رابطہ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-search-btn">🔍</button>
+            <a href="login.html" class="nav-login-btn">🔐 لاگ ان</a>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+     🦸 پیج ہیرو
+     ══════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="hero-bg-orb orb-1"></div>
+        <div class="hero-bg-orb orb-2"></div>
+        <div class="hero-grid"></div>
+
+        <div class="breadcrumb">
+            <a href="index.html">ہوم</a>
+            <span class="sep">›</span>
+            <span>ہمارے بارے میں</span>
+        </div>
+
+        <h1>
+            <span class="gradient-text">اوریجن آف نالج انسٹیٹیوٹ</span><br>
+            کے بارے میں جانیں
+        </h1>
+
+        <p>
+            2000 سے تعلیمی میدان میں خدمات — ہزاروں طلبہ کی کامیابی کی کہانی
+        </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🏫 سیکشن 1: اسکول کا تعارف
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="about-intro-grid">
+            <div class="about-image-box reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="اسکول بلڈنگ"
+                    style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl);">
+            </div>
+
+            <div class="about-text-content reveal delay-2">
+                <div class="section-label">تعارف</div>
+                <h2 class="section-title">اوریجن آف نالج انسٹیٹیوٹ اسکول</h2>
+                <h3>تعلیم، تربیت اور کردار سازی کا مرکز</h3>
+
+                <p>
+                    اوریجن آف نالج انسٹیٹیوٹ 2000 میں ایک چھوٹے سے مکان سے شروع ہوا اور آج
+                    یہ علاقے کا سب سے بڑا اور معتبر تعلیمی ادارہ ہے۔ ہمارا مقصد
+                    صرف نصابی تعلیم نہیں بلکہ ہر طالب علم کو ایک ذمہ دار، باکردار
+                    اور باصلاحیت انسان بنانا ہے۔
+                </p>
+                <p>
+                    ہمارے ادارے میں نرسری سے میٹرک تک جدید نصاب کے مطابق تعلیم
+                    دی جاتی ہے۔ 150 سے زائد تجربہ کار اساتذہ 2500 طلبہ و طالبات
+                    کی تعلیم و تربیت میں مصروف ہیں۔
+                </p>
+
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <span class="check">✓</span> 25+ سال کا تجربہ
+                    </div>
+                    <div class="highlight-item">
+                        <span class="check">✓</span> 2500+ طلبہ و طالبات
+                    </div>
+                    <div class="highlight-item">
+                        <span class="check">✓</span> 150+ تجربہ کار اساتذہ
+                    </div>
+                    <div class="highlight-item">
+                        <span class="check">✓</span> 98% بورڈ نتائج
+                    </div>
+                    <div class="highlight-item">
+                        <span class="check">✓</span> جدید سہولیات
+                    </div>
+                    <div class="highlight-item">
+                        <span class="check">✓</span> دینی و اخلاقی تربیت
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🎯 سیکشن 2: مشن، وژن، اقدار
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">ہمارا مقصد</div>
+            <h2 class="section-title">مشن، وژن اور اقدار</h2>
+            <p class="section-desc">ہماری تعلیمی فلسفے کے تین ستون جو ہمیں رہنمائی دیتے ہیں</p>
+        </div>
+
+        <div class="mvv-grid">
+            <div class="mvv-card reveal delay-1">
+                <div class="mvv-icon">🎯</div>
+                <h3>ہمارا مشن</h3>
+                <p>
+                    ہر طالب علم کو معیاری تعلیم، اخلاقی تربیت اور جدید
+                    مہارتوں سے آراستہ کرنا تاکہ وہ معاشرے کا ایک
+                    مفید اور کامیاب فرد بن سکے۔ ہم ہر بچے کی انفرادی
+                    صلاحیتوں کو پہچان کر نکھارنے کا عہد کرتے ہیں۔
+                </p>
+            </div>
+
+            <div class="mvv-card reveal delay-2">
+                <div class="mvv-icon">🔭</div>
+                <h3>ہمارا وژن</h3>
+                <p>
+                    ایک ایسا تعلیمی ادارہ بننا جو نہ صرف پاکستان بلکہ
+                    بین الاقوامی سطح پر تعلیمی معیار کی مثال قائم کرے۔
+                    جہاں ہر بچہ اپنے خوابوں کو حقیقت میں بدلنے
+                    کی ہمت اور صلاحیت رکھتا ہو۔
+                </p>
+            </div>
+
+            <div class="mvv-card reveal delay-3">
+                <div class="mvv-icon">💎</div>
+                <h3>ہماری اقدار</h3>
+                <p>
+                    دیانتداری، محنت، احترام، اتحاد اور جدت —
+                    یہ وہ بنیادی اقدار ہیں جو ہمارے اسکول کی
+                    شناخت ہیں اور ہر طالب علم اور استاد ان
+                    اقدار پر عمل کرنے کا پابند ہے۔
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     💎 سیکشن 3: بنیادی اقدار (تفصیلی)
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header reveal">
+            <div class="section-label">اقدار</div>
+            <h2 class="section-title">ہماری بنیادی اقدار</h2>
+            <p class="section-desc">وہ اصول جو ہمارے ہر فیصلے اور عمل کی بنیاد ہیں</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card reveal delay-1">
+                <div class="value-icon">🤲</div>
+                <div>
+                    <h3>ایمانداری اور دیانتداری</h3>
+                    <p>ہم سچائی اور دیانتداری کو سب سے اہم قدر سمجھتے ہیں۔ ہر طالب علم کو ایمانداری کا عملی درس دیا جاتا
+                        ہے۔</p>
+                </div>
+            </div>
+
+            <div class="value-card reveal delay-2">
+                <div class="value-icon">📖</div>
+                <div>
+                    <h3>علم کی محبت</h3>
+                    <p>ہم طلبہ میں سیکھنے کی لگن اور تجسس پیدا کرتے ہیں تاکہ وہ عمر بھر سیکھتے رہیں۔</p>
+                </div>
+            </div>
+
+            <div class="value-card reveal delay-3">
+                <div class="value-icon">🤝</div>
+                <div>
+                    <h3>احترام اور تحمل</h3>
+                    <p>ہر فرد کا احترام — چاہے وہ طالب علم ہو، استاد ہو یا معاون عملے کا فرد — ہماری ثقافت کا حصہ ہے۔
+                    </p>
+                </div>
+            </div>
+
+            <div class="value-card reveal delay-4">
+                <div class="value-icon">🚀</div>
+                <div>
+                    <h3>جدت اور تخلیقیت</h3>
+                    <p>ہم جدید تعلیمی طریقوں کو اپناتے ہیں اور طلبہ کو تخلیقی سوچ کی ترغیب دیتے ہیں۔</p>
+                </div>
+            </div>
+
+            <div class="value-card reveal delay-1">
+                <div class="value-icon">💪</div>
+                <div>
+                    <h3>محنت اور لگن</h3>
+                    <p>کامیابی محنت سے ملتی ہے — یہ وہ سبق ہے جو ہم ہر طالب علم کو عملی طور پر سکھاتے ہیں۔</p>
+                </div>
+            </div>
+
+            <div class="value-card reveal delay-2">
+                <div class="value-icon">🌍</div>
+                <div>
+                    <h3>سماجی ذمہ داری</h3>
+                    <p>ہم طلبہ کو معاشرے کی خدمت اور ماحولیات کی حفاظت کا شعور دیتے ہیں۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     👨‍💼 سیکشن 4: پرنسپل کا پیغام
+     ══════════════════════════════════════════ -->
+    <section class="section message-section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1100px;margin:0 auto;">
+            <div class="section-header reveal">
+                <div class="section-label">پرنسپل کا پیغام</div>
+                <h2 class="section-title">قائدانہ پیغام</h2>
+            </div>
+
+            <div class="message-grid reveal">
+                <div class="message-photo">
+                    <img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="پرنسپل محمد احمد خان"
+                        style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl);">
+                </div>
+
+                <div class="message-content">
+                    <blockquote>
+                        ہمارا ماننا ہے کہ تعلیم صرف کتابوں تک محدود نہیں
+                        بلکہ یہ ایک مکمل انسان بنانے کا عمل ہے۔ اوریجن آف نالج انسٹیٹیوٹ
+                        میں ہم ہر بچے کو اس کی منفرد صلاحیتوں کے مطابق
+                        نکھارنے کا عہد کرتے ہیں۔
+                    </blockquote>
+
+                    <p>
+                        پچھلے 25 سالوں میں ہم نے ہزاروں طلبہ کو تعلیم و تربیت
+                        دے کر معاشرے کا مفید شہری بنایا ہے۔ ہمارے سابق طلبہ
+                        آج ملک و بیرون ملک مختلف شعبوں میں خدمات انجام دے رہے ہیں۔
+                    </p>
+
+                    <p>
+                        ہمارا مقصد آنے والی نسلوں کو ایسی تعلیم فراہم کرنا ہے
+                        جو انہیں مستقبل کے چیلنجز کے لیے تیار کرے۔ ہم والدین
+                        کے ساتھ مل کر آپ کے بچوں کے روشن مستقبل کی تعمیر
+                        کے لیے پرعزم ہیں۔
+                    </p>
+
+                    <p>
+                        میں تمام والدین کو دعوت دیتا ہوں کہ اوریجن آف نالج انسٹیٹیوٹ آئیں،
+                        ہمارے ماحول کو دیکھیں اور فیصلہ کریں۔ آپ کا اعتماد
+                        ہماری سب سے بڑی طاقت ہے۔
+                    </p>
+
+                    <div class="message-signature">
+                        <div class="name">محمد احمد خان</div>
+                        <div class="title">پرنسپل — اوریجن آف نالج انسٹیٹیوٹ</div>
+                        <div class="experience">M.Phil Education | 30+ سال تدریسی تجربہ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     👤 سیکشن 5: بانی کا پیغام
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div style="max-width:1100px;margin:0 auto;">
+            <div class="section-header reveal">
+                <div class="section-label">بانی کا پیغام</div>
+                <h2 class="section-title">بانی کی نظر سے</h2>
+            </div>
+
+            <div class="message-grid reveal" style="grid-template-columns:1fr 280px;">
+                <div class="message-content">
+                    <blockquote>
+                        جب میں نے 2000 میں اوریجن آف نالج انسٹیٹیوٹ کی بنیاد رکھی تو
+                        میرا خواب تھا کہ ایک ایسا ادارہ بنایا جائے جہاں ہر
+                        بچے کو بلا تفریق معیاری تعلیم اور بہترین
+                        اخلاقی تربیت ملے۔
+                    </blockquote>
+
+                    <p>
+                        آج اللہ کے فضل سے وہ خواب حقیقت بن چکا ہے۔ ہزاروں
+                        خاندانوں نے ہم پر اعتماد کیا اور ہم نے ان کے اعتماد
+                        کو ہر ممکن طریقے سے نبھانے کی کوشش کی ہے۔
+                    </p>
+
+                    <p>
+                        اوریجن آف نالج انسٹیٹیوٹ صرف ایک اسکول نہیں — یہ ایک خاندان ہے جہاں
+                        ہر بچہ اپنا محسوس کرتا ہے۔ ہم آگے بڑھتے رہیں گے
+                        اور ان شاء اللہ مزید بلندیوں کو چھوئیں گے۔
+                    </p>
+
+                    <div class="message-signature">
+                        <div class="name">حافظ عبدالرحمن</div>
+                        <div class="title">بانی و چیئرمین — اوریجن آف نالج انسٹیٹیوٹ</div>
+                        <div class="experience">ماہر تعلیم | سماجی خدمت گار</div>
+                    </div>
+                </div>
+
+                <div class="message-photo">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="بانی حافظ عبدالرحمن"
+                        style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📅 سیکشن 6: تاریخ اور سنگ میل
+     ══════════════════════════════════════════ -->
+    <section class="section message-section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header center reveal">
+                <div class="section-label">ہمارا سفر</div>
+                <h2 class="section-title">تاریخ اور سنگ میل</h2>
+                <p class="section-desc">25 سالوں کا شاندار تعلیمی سفر — ایک نظر میں</p>
+            </div>
+
+            <div class="timeline">
+                <!-- 2000 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2000</div>
+                        <h4>🏠 اسکول کی بنیاد</h4>
+                        <p>ایک چھوٹے سے مکان میں 30 طلبہ اور 5 اساتذہ کے ساتھ اوریجن آف نالج انسٹیٹیوٹ کا آغاز ہوا۔</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <!-- 2005 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2005</div>
+                        <h4>🏗️ نئی عمارت کی تعمیر</h4>
+                        <p>طلبہ کی بڑھتی تعداد کے پیش نظر جدید عمارت تعمیر کی گئی۔ طلبہ کی تعداد 300 تک پہنچ گئی۔</p>
+                    </div>
+                </div>
+
+                <!-- 2008 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2008</div>
+                        <h4>🔬 سائنس لیبز کا قیام</h4>
+                        <p>فزکس، کیمسٹری اور بائیولوجی کی جدید لیبارٹریز قائم کی گئیں۔ پہلا کمپیوٹر لیب بھی بنایا گیا۔
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <!-- 2012 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012</div>
+                        <h4>🏆 پہلی بورڈ ٹاپ پوزیشن</h4>
+                        <p>اوریجن آف نالج انسٹیٹیوٹ کے طالب علم نے بورڈ امتحانات میں پہلی بار ضلعی سطح پر ٹاپ پوزیشن
+                            حاصل کی۔</p>
+                    </div>
+                </div>
+
+                <!-- 2015 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <h4>🏊 کھیلوں کے میدان کا افتتاح</h4>
+                        <p>جدید کھیل کا میدان، سوئمنگ پول اور ملٹی پرپز ہال کا افتتاح کیا گیا۔ طلبہ 1500 تک پہنچ گئے۔
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <!-- 2018 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h4>💻 ڈیجیٹل لرننگ کا آغاز</h4>
+                        <p>تمام کلاس رومز میں اسمارٹ بورڈز نصب کیے گئے۔ آن لائن لرننگ پلیٹ فارم
+                            متعارف کرایا گیا۔</p>
+                    </div>
+                </div>
+
+                <!-- 2020 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h4>🎉 20 سال مکمل</h4>
+                        <p>اوریجن آف نالج انسٹیٹیوٹ نے اپنی 20 ویں سالگرہ منائی۔ کورونا کے دوران آن لائن تعلیم کا کامیاب
+                            نظام چلایا۔
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-spacer"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h4>🏅 بہترین اسکول ایوارڈ</h4>
+                        <p>صوبائی سطح پر "بہترین تعلیمی ادارہ" کا ایوارڈ حاصل کیا۔ طلبہ کی تعداد 2500 سے تجاوز کر گئی۔
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2025 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content" style="border-color:var(--accent-glow);">
+                        <div class="timeline-year" style="background:var(--gradient-1);color:white;">2025</div>
+                        <h4>🚀 نئے سفر کا آغاز</h4>
+                        <p>نئی شاخ کا افتتاح، بین الاقوامی نصاب کا اضافہ اور جدید ترین سہولیات کے ساتھ مستقبل کی طرف ایک
+                            اور قدم۔</p>
+                    </div>
+                    <div class="timeline-dot"
+                        style="background:var(--accent-light);box-shadow:0 0 0 6px var(--accent-glow-strong);"></div>
+                    <div class="timeline-spacer"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📊 سیکشن 7: اعداد و شمار
+     ══════════════════════════════════════════ -->
+    <section class="stats-section">
+        <div class="stats-bg-glow"></div>
+        <div class="stats-grid">
+            <div class="reveal delay-1">
+                <div class="stat-number" data-target="2500">0</div>
+                <div class="stat-label">طلبہ و طالبات</div>
+            </div>
+            <div class="reveal delay-2">
+                <div class="stat-number" data-target="150">0</div>
+                <div class="stat-label">تجربہ کار اساتذہ</div>
+            </div>
+            <div class="reveal delay-3">
+                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-label">سال کا تجربہ</div>
+            </div>
+            <div class="reveal delay-4">
+                <div class="stat-number" data-target="10000">0</div>
+                <div class="stat-label">سابق طلبہ (ایلومنائی)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     👥 سیکشن 8: انتظامی ٹیم
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">ہماری ٹیم</div>
+            <h2 class="section-title">انتظامی ٹیم</h2>
+            <p class="section-desc">وہ لوگ جو اوریجن آف نالج انسٹیٹیوٹ کی کامیابی کے پیچھے ہیں</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card reveal delay-1">
+                <div class="team-avatar">ح</div>
+                <h3>حافظ عبدالرحمن</h3>
+                <div class="team-role">بانی و چیئرمین</div>
+                <div class="team-qual">ماہر تعلیم<br>سماجی خدمت گار</div>
+            </div>
+
+            <div class="team-card reveal delay-2">
+                <div class="team-avatar">م</div>
+                <h3>محمد احمد خان</h3>
+                <div class="team-role">پرنسپل</div>
+                <div class="team-qual">M.Phil Education<br>30+ سال تجربہ</div>
+            </div>
+
+            <div class="team-card reveal delay-3">
+                <div class="team-avatar">ف</div>
+                <h3>فاطمہ نور</h3>
+                <div class="team-role">وائس پرنسپل (لڑکیاں)</div>
+                <div class="team-qual">M.Ed, B.Ed<br>20+ سال تجربہ</div>
+            </div>
+
+            <div class="team-card reveal delay-4">
+                <div class="team-avatar">ع</div>
+                <h3>عمران حسین</h3>
+                <div class="team-role">وائس پرنسپل (لڑکے)</div>
+                <div class="team-qual">M.Sc Physics, B.Ed<br>18+ سال تجربہ</div>
+            </div>
+
+            <div class="team-card reveal delay-1">
+                <div class="team-avatar">س</div>
+                <h3>سارہ قریشی</h3>
+                <div class="team-role">ہیڈ آف ایکیڈمکس</div>
+                <div class="team-qual">M.A English, B.Ed<br>15+ سال تجربہ</div>
+            </div>
+
+            <div class="team-card reveal delay-2">
+                <div class="team-avatar">ا</div>
+                <h3>احمد علی</h3>
+                <div class="team-role">ایڈمنسٹریشن مینیجر</div>
+                <div class="team-qual">MBA<br>12+ سال تجربہ</div>
+            </div>
+
+            <div class="team-card reveal delay-3">
+                <div class="team-avatar">ن</div>
+                <h3>نعیم اختر</h3>
+                <div class="team-role">آئی ٹی ہیڈ</div>
+                <div class="team-qual">BS Computer Science<br>10+ سال تجربہ</div>
+            </div>
+
+            <div class="team-card reveal delay-4">
+                <div class="team-avatar">ز</div>
+                <h3>زینب فاطمہ</h3>
+                <div class="team-role">مشاورتی سربراہ</div>
+                <div class="team-qual">M.Sc Psychology<br>8+ سال تجربہ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🏅 سیکشن 9: شعار اور لوگو
+     ══════════════════════════════════════════ -->
+    <section class="section motto-section">
+        <div class="section-header center reveal">
+            <div class="section-label">ہماری شناخت</div>
+            <h2 class="section-title">ہمارا شعار</h2>
+        </div>
+
+        <div class="motto-box reveal">
+            <div class="motto-logo">م</div>
+            <div class="motto-text">
+                "علم نور ہے — نور سے منور کرو"
+            </div>
+            <p class="motto-meaning">
+                ہمارا شعار ہمارے مقصد کی عکاسی کرتا ہے — ہر طالب علم
+                کو علم کی روشنی سے منور کرنا تاکہ وہ اپنی زندگی اور
+                معاشرے میں روشنی پھیلا سکے۔ "م" ہمارے لوگو میں
+                اوریجن آف نالج انسٹیٹیوٹ کا پہلا حرف ہے جو "منارہ" (روشنی کا مینار) کی
+                علامت ہے۔
+            </p>
+        </div>
+    </section>
+
+    <!-- نوٹیفکیشن ٹکر -->
+    <div class="ticker-bar">
+        <div class="ticker-content">
+            📢 &nbsp;&nbsp; داخلے کھلے ہیں — سیشن 2025-26 &nbsp;&nbsp;|&nbsp;&nbsp; 📅 سالانہ امتحانات 15 مارچ سے شروع
+            &nbsp;&nbsp;|&nbsp;&nbsp; 🏆 بورڈ امتحانات میں 98% نتائج &nbsp;&nbsp;|&nbsp;&nbsp; 📞 مزید معلومات کے لیے:
+            0300-1234567 &nbsp;&nbsp;|&nbsp;&nbsp; 📢 &nbsp;&nbsp; داخلے کھلے ہیں — سیشن 2025-26
+            &nbsp;&nbsp;|&nbsp;&nbsp; 📅 سالانہ امتحانات 15 مارچ سے شروع &nbsp;&nbsp;|&nbsp;&nbsp; 🏆 بورڈ امتحانات میں
+            98% نتائج &nbsp;&nbsp;|&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <!-- سٹیکی اپلائی بٹن -->
+    <a href="admissions.html" class="sticky-apply-btn">
+        <span class="sticky-apply-icon">📝</span>
+        ابھی داخلہ لیں
+    </a>
+
+    <!-- بیک ٹو ٹاپ بٹن -->
+    <div class="back-to-top" id="backToTop" title="اوپر جائیں">↑</div>
+
+    <!-- ══════════════════════════════════════════
+     📢 سیکشن 10: CTA
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="cta-box reveal">
+            <h2>ہمارے اسکول کا حصہ بنیں</h2>
+            <p>
+                اپنے بچے کو بہترین تعلیم اور تربیت دینے کے لیے
+                ابھی اوریجن آف نالج انسٹیٹیوٹ میں داخلے کے لیے رابطہ کریں
+            </p>
+            <div class="cta-buttons">
+                <a href="admissions.html" class="btn-primary">ابھی داخلہ لیں ←</a>
+                <a href="contact.html" class="btn-secondary">رابطہ کریں ←</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🦶 فوٹر
+     ══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">اوریجن آف نالج انسٹیٹیوٹ</div>
+                <p>
+                    تعلیم، تربیت اور کردار سازی کا مرکز۔ 2000 سے
+                    تعلیمی میدان میں خدمات انجام دے رہا ہے۔
+                </p>
+                <div class="footer-social">
+                    <a href="#">f</a>
+                    <a href="#">▶</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>فوری لنکس</h4>
+                <ul>
+                    <li><a href="index.html">ہوم</a></li>
+                    <li><a href="about.html">ہمارے بارے میں</a></li>
+                    <li><a href="admissions.html">داخلے</a></li>
+                    <li><a href="academics.html">تعلیمی پروگرام</a></li>
+                    <li><a href="results.html">نتائج</a></li>
+                    <li><a href="careers.html">ملازمتیں</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>مزید</h4>
+                <ul>
+                    <li><a href="facilities.html">سہولیات</a></li>
+                    <li><a href="gallery.html">گیلری</a></li>
+                    <li><a href="downloads.html">ڈاؤنلوڈز</a></li>
+                    <li><a href="policies.html">پالیسیاں</a></li>
+                    <li><a href="alumni.html">سابق طلبہ</a></li>
+                    <li><a href="contact.html">رابطہ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>رابطہ معلومات</h4>
+                <ul>
+                    <li><a href="tel:+924235761234">📞 042-35761234</a></li>
+                    <li><a href="tel:+923001234567">📱 0300-1234567</a></li>
+                    <li><a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a></li>
+                    <li><a href="#">📍 گلبرگ III، لاہور</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2025 اوریجن آف نالج انسٹیٹیوٹ۔ جملہ حقوق محفوظ ہیں۔</span>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">رازداری پالیسی</a>
+                <a href="terms.html">شرائط و ضوابط</a>
+                <a href="sitemap.html">سائٹ میپ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ══════════════════════════════════════════════
+        // سکرول پروگریس بار
+        // ══════════════════════════════════════════════
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (scrollTop / docHeight) * 100 + '%';
+        });
+
+        // ══════════════════════════════════════════════
+        // 🧭 نیویگیشن سکرول اور بیک ٹو ٹاپ بٹن
+        // ══════════════════════════════════════════════
+        const navbar = document.getElementById('navbar');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            // Navbar
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+
+            // Back to Top Button
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // ══════════════════════════════════════════════
+        // موبائل مینیو
+        // ══════════════════════════════════════════════
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuClose = document.getElementById('menuClose');
+        hamburger.addEventListener('click', () => mobileMenu.classList.add('active'));
+        menuClose.addEventListener('click', () => mobileMenu.classList.remove('active'));
+
+        // ══════════════════════════════════════════════
+        // 👁️ Bi-directional Repeatable Scroll Animation
+        // ══════════════════════════════════════════════
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // کاؤنٹرز
+                    entry.target.querySelectorAll('[data-target]').forEach(c => {
+                        if (!c.classList.contains('counted')) {
+                            c.classList.add('counted');
+                            animateCounter(c);
+                        }
+                    });
+                } else {
+                    // Bi-directional Repeatability: ہر بار غائب ہو
+                    entry.target.classList.remove('visible');
+
+                    // سمت کا تعین (Exit Side)
+                    if (entry.boundingClientRect.top < 0) {
+                        // اوپر سے نکلا (نیچے سکرول کرتے ہوئے) -> اگلی بار اوپر سے آئے گا
+                        entry.target.style.setProperty('--reveal-dist', '-40px');
+                    } else {
+                        // نیچے سے نکلا (اوپر سکرول کرتے ہوئے) -> اگلی بار نیچے سے آئے گا
+                        entry.target.style.setProperty('--reveal-dist', '40px');
+                    }
+
+                    // کاؤنٹرز کو بھی ری سیٹ کریں
+                    entry.target.querySelectorAll('.counted').forEach(el => el.classList.remove('counted'));
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ══════════════════════════════════════════════
+        // کاؤنٹر اینیمیشن
+        // ══════════════════════════════════════════════
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                const current = Math.floor(eased * target);
+                element.textContent = current.toLocaleString() + '+';
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // ══════════════════════════════════════════════
+        // بٹن ریپل
+        // ══════════════════════════════════════════════
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.cssText = `
+            position:absolute;border-radius:50%;
+            background:rgba(255,255,255,0.3);
+            width:${size}px;height:${size}px;
+            left:${e.clientX - rect.left - size / 2}px;
+            top:${e.clientY - rect.top - size / 2}px;
+            animation:ripple 0.6s ease-out forwards;
+            pointer-events:none;
+        `;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `@keyframes ripple{from{transform:scale(0);opacity:1;}to{transform:scale(2.5);opacity:0;}}`;
+        document.head.appendChild(rippleStyle);
+        // ══════════ کسٹم کرسر لاجک ══════════
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorOutline = document.getElementById('cursorOutline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const addHover = () => document.body.classList.add('cursor-hover');
+        const removeHover = () => document.body.classList.remove('cursor-hover');
+
+        const refreshCursorEvents = () => {
+            const interactive = document.querySelectorAll('a, button, .card, .team-card, .value-card, .nav-logo, .nav-center a, .nav-login-btn, .nav-search-btn, .btn-primary, .btn-secondary');
+            interactive.forEach(el => {
+                el.addEventListener('mouseenter', addHover);
+                el.addEventListener('mouseleave', removeHover);
+            });
+        };
+        refreshCursorEvents();
+
+        // ══════════ NProgress Initialization ══════════
+        NProgress.configure({ showSpinner: false, speed: 600, minimum: 0.3 });
+        NProgress.start();
+        window.addEventListener('load', () => {
+            NProgress.done();
+        });
+
+        // لنکس پر کلک کرنے پر لوڈنگ بار دکھائیں
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') && link.hostname === window.location.hostname && link.getAttribute('target') !== '_blank') {
+                    NProgress.start();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

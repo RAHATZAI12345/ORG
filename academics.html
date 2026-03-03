@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="اوریجن آف نالج انسٹیٹیوٹ کے تعلیمی پروگرام — نرسری سے میٹرک تک جامع نصاب، امتحانی نظام، ڈیجیٹل لرننگ اور مضامین کی تفصیل۔">
+    <title>اوریجن آف نالج انسٹیٹیوٹ — تعلیمی پروگرام</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- NProgress for Top Loading Bar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'AlQalam Taj Nastaleeq Regular';
+            src: url('Fonts/AlQalam Taj Nastaleeq Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ══════════════════════════════════════════════
+   ماسٹر ڈیزائن سسٹم
+   ══════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0d0d0d;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #f5f5f5;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-glow-strong: rgba(99, 102, 241, 0.3);
+            --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #6366f1);
+            --gradient-text: linear-gradient(135deg, #c7d2fe, #a78bfa, #6366f1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px var(--accent-glow);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ══════════ NProgress Custom Styling ══════════ */
+        #nprogress .bar {
+            background: var(--accent-light) !important;
+            height: 3px !important;
+            z-index: 20000 !important;
+        }
+
+        #nprogress .peg {
+            box-shadow: 0 0 10px var(--accent-light), 0 0 5px var(--accent-light) !important;
+        }
+
+        #nprogress .spinner {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', 'AlQalam Taj Nastaleeq Regular', 'Noto Nastaliq Urdu', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            direction: rtl;
+            cursor: none;
+        }
+
+        /* ══════════════════════════════════════════════
+           کسٹم کرسر (Custom Cursor)
+           ══════════════════════════════════════════════ */
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .custom-cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, border-color 0.3s, border-width 0.3s, background-color 0.3s;
+        }
+
+        body.cursor-hover .custom-cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        body.cursor-hover .custom-cursor-outline {
+            width: 65px;
+            height: 65px;
+            border-color: rgba(255, 255, 255, 0.4);
+            border-width: 1px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+        }
+
+        @media (max-width: 1024px) {
+
+            .custom-cursor-dot,
+            .custom-cursor-outline {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        a,
+        button,
+        .card,
+        .level-card,
+        .level-header,
+        .nav-logo,
+        .nav-center a,
+        .nav-login-btn,
+        .nav-search-btn,
+        .btn-primary,
+        .btn-secondary {
+            cursor: none;
+        }
+
+        .level-header {
+            cursor: none !important;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            z-index: 10000;
+            box-shadow: 0 0 10px var(--accent-glow-strong);
+        }
+
+        /* ══════════ ٹاپ بار ══════════ */
+        .top-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            direction: ltr;
+        }
+
+        .top-bar-right,
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .top-bar a:hover {
+            color: var(--accent-light);
+        }
+
+        .top-bar .separator {
+            width: 1px;
+            height: 14px;
+            background: var(--border-subtle);
+        }
+
+        /* ══════════ نیویگیشن ══════════ */
+        .navbar {
+            position: fixed;
+            top: 36px;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+            padding: 12px 60px;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+            text-decoration: none;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-fast);
+            padding: 8px 0;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-center a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-center a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-center a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-search-btn {
+            background: none;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            font-size: 1rem;
+        }
+
+        .nav-search-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-login-btn {
+            padding: 8px 20px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .nav-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(5, 5, 5, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-light);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ══════════ بٹنز ══════════ */
+        .btn-primary {
+            padding: 16px 36px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow), var(--shadow-md);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-secondary {
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-glass);
+            transform: translateY(-3px);
+        }
+
+        /* ══════════ پیج ہیرو ══════════ */
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero .hero-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .page-hero .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent);
+            top: 10%;
+            right: 20%;
+        }
+
+        .page-hero .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: #8b5cf6;
+            bottom: 15%;
+            left: 15%;
+            animation-delay: -5s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(40px, 10px) scale(1.05);
+            }
+        }
+
+        .page-hero .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .page-hero .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.2s forwards;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-light);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s 0.4s forwards;
+        }
+
+        .page-hero h1 .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero>p {
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ══════════ عام سیکشنز ══════════ */
+        .section {
+            padding: 120px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-family: 'Noto Nastaliq Urdu', 'Inter', serif;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.9;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        .section-header.center .section-desc {
+            margin: 0 auto;
+        }
+
+        .section-header.center .section-label {
+            justify-content: center;
+        }
+
+        .section-bg {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+   نصاب کا جائزہ (Overview Cards)
+   ══════════════════════════════════════════════ */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .overview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .overview-card:nth-child(1)::before {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+        }
+
+        .overview-card:nth-child(2)::before {
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+
+        .overview-card:nth-child(3)::before {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        }
+
+        .overview-card:nth-child(4)::before {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        .overview-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .overview-card:hover::before {
+            opacity: 1;
+        }
+
+        .ov-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .overview-card:nth-child(1) .ov-icon {
+            background: rgba(244, 114, 182, 0.12);
+        }
+
+        .overview-card:nth-child(2) .ov-icon {
+            background: rgba(52, 211, 153, 0.12);
+        }
+
+        .overview-card:nth-child(3) .ov-icon {
+            background: rgba(96, 165, 250, 0.12);
+        }
+
+        .overview-card:nth-child(4) .ov-icon {
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        .overview-card:hover .ov-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .overview-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .overview-card .ov-classes {
+            font-size: 0.82rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .overview-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════════════
+   تعلیمی مراحل (بڑے ایکسپینڈ کارڈز)
+   ══════════════════════════════════════════════ */
+        .level-section {
+            margin-bottom: 30px;
+        }
+
+        .level-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .level-card.active {
+            border-color: var(--border-hover);
+        }
+
+        .level-header {
+            padding: 28px 36px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .level-header:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .level-icon {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .level-card:nth-child(1) .level-icon {
+            background: rgba(244, 114, 182, 0.12);
+        }
+
+        .level-card:nth-child(2) .level-icon {
+            background: rgba(52, 211, 153, 0.12);
+        }
+
+        .level-card:nth-child(3) .level-icon {
+            background: rgba(96, 165, 250, 0.12);
+        }
+
+        .level-card:nth-child(4) .level-icon {
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        .level-card.active .level-icon {
+            transform: scale(1.1);
+        }
+
+        .level-header-text {
+            flex: 1;
+        }
+
+        .level-header-text h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        .level-header-text span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .level-toggle {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            transition: var(--transition-smooth);
+        }
+
+        .level-card.active .level-toggle {
+            background: var(--gradient-1);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .level-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+
+        .level-body-inner {
+            padding: 0 36px 36px;
+        }
+
+        .level-body-inner>p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 2;
+            margin-bottom: 24px;
+        }
+
+        /* مضامین گرڈ */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .subject-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+
+        .subject-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .subject-item .s-icon {
+            font-size: 1.1rem;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        /* خصوصیات ٹیگز */
+        .level-features {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .level-feature-tag {
+            padding: 8px 16px;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-glow-strong);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ══════════════════════════════════════════════
+   مضامین ٹیبل
+   ══════════════════════════════════════════════ */
+        .subjects-table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .subjects-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .subjects-table thead {
+            background: var(--accent-glow);
+        }
+
+        .subjects-table th {
+            padding: 16px 20px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--accent-light);
+            font-size: 0.82rem;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .subjects-table td {
+            padding: 13px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .subjects-table tbody tr {
+            transition: var(--transition-fast);
+            background: var(--bg-card);
+        }
+
+        .subjects-table tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .subjects-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .subjects-table .check-cell {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .subjects-table .dash-cell {
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ══════════════════════════════════════════════
+   امتحانی نظام
+   ══════════════════════════════════════════════ */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .exam-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .exam-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .exam-card:hover::before {
+            opacity: 1;
+        }
+
+        .exam-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .exam-card:hover .exam-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .exam-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .exam-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ══════════════════════════════════════════════
+   گریڈنگ سسٹم
+   ══════════════════════════════════════════════ */
+        .grading-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .grade-table-wrapper {
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .grade-table thead {
+            background: var(--accent-glow);
+        }
+
+        .grade-table th {
+            padding: 14px 20px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--accent-light);
+            font-size: 0.82rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .grade-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            background: var(--bg-card);
+        }
+
+        .grade-table tbody tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        .grade-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
+        .grade-a {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .grade-b {
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+        }
+
+        .grade-c {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+        }
+
+        .grade-d {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fb923c;
+        }
+
+        .grade-f {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .grading-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .grading-info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-fast);
+        }
+
+        .grading-info-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .gi-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .grading-info-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .grading-info-card p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════════════
+   ڈیجیٹل لرننگ
+   ══════════════════════════════════════════════ */
+        .digital-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .digital-image {
+            border-radius: var(--radius-xl);
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--bg-card), var(--accent-glow));
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .digital-image:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .digital-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .digital-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-smooth);
+        }
+
+        .digital-feature:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateX(-6px);
+        }
+
+        .df-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transition-smooth);
+        }
+
+        .digital-feature:hover .df-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .digital-feature h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .digital-feature p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════════════
+   تعلیمی کیلنڈر
+   ══════════════════════════════════════════════ */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .calendar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calendar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+        }
+
+        .calendar-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cal-quarter {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .cal-months {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cal-events {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cal-event {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .cal-event .cal-dot {
+            width: 6px;
+            height: 6px;
+            min-width: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* ══════════════════════════════════════════════
+   ہوم ورک پالیسی
+   ══════════════════════════════════════════════ */
+        .homework-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .hw-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .hw-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hw-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .hw-card:hover .hw-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .hw-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hw-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ══════════ اعداد و شمار ══════════ */
+        .stats-section {
+            padding: 100px 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section .stats-bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ══════════ CTA ══════════ */
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 80px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-glow), transparent, var(--accent-glow), transparent);
+            animation: rotateBorder 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes rotateBorder {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cta-box>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ══════════ فوٹر ══════════ */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 60px 40px;
+            background: var(--bg-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-about .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        .footer-about p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            background: var(--accent-glow);
+        }
+
+        .footer-column h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-column ul a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-column ul a:hover {
+            color: var(--text-primary);
+            padding-right: 6px;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ══════════════════════════════════════════════
+           گلوئنگ گلوبل بٹنز (Sticky Apply & Back to Top)
+           ══════════════════════════════════════════════ */
+        .sticky-apply-btn {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) translateX(calc(100% - 40px));
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px 12px 16px;
+            border-radius: 30px 0 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: -5px 0 20px rgba(99, 102, 241, 0.4);
+            z-index: 999;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+        }
+
+        .sticky-apply-btn:hover {
+            transform: translateY(-50%) translateX(0);
+            box-shadow: -8px 0 30px rgba(99, 102, 241, 0.6);
+            padding-right: 30px;
+        }
+
+        .sticky-apply-icon {
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* ══════════ Scroll Reveal ══════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(var(--reveal-dist, 40px));
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* ══════════ ریسپانسو ══════════ */
+        @media(max-width:1024px) {
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .exam-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .subjects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grading-container {
+                grid-template-columns: 1fr;
+            }
+
+            .digital-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .top-bar {
+                display: none;
+            .navbar {
+                top: 0;
+            }
+
+            .navbar {
+                top: 0;
+            }
+
+            }
+
+            .navbar {
+                padding: 16px 24px;
+            }
+
+            .navbar.scrolled {
+                padding: 10px 24px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .nav-actions .nav-search-btn {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: 80px 24px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .homework-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-section {
+                padding: 80px 24px;
+            }
+
+            .level-header {
+                padding: 20px 24px;
+                gap: 14px;
+            }
+
+            .level-body-inner {
+                padding: 0 24px 24px;
+            }
+
+            .cta-box {
+                padding: 50px 24px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer {
+                padding: 60px 24px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        @media(max-width:480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- کسٹم کرسر ایلیمنٹس -->
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+    <div class="custom-cursor-outline" id="cursorOutline"></div>
+
+    <!-- سکرول پروگریس -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- موبائل مینیو -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="menuClose">✕</button>
+        <a href="index.html">🏠 ہوم</a>
+        <a href="about.html">📖 ہمارے بارے میں</a>
+        <a href="admissions.html">📝 داخلے</a>
+        <a href="academics.html">🎓 تعلیمی پروگرام</a>
+        <a href="faculty.html">👨‍🏫 اساتذہ</a>
+        <a href="facilities.html">🏊 سہولیات</a>
+        <a href="gallery.html">🖼️ گیلری</a>
+        <a href="news.html">📰 خبریں</a>
+        <a href="results.html">🏆 نتائج</a>
+        <a href="contact.html">📞 رابطہ</a>
+        <a href="login.html" style="color:var(--accent-light);">🔐 لاگ ان</a>
+    </div>
+
+    <!-- ٹاپ بار -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <a href="tel:+923001234567">📞 0300-1234567</a><span class="separator"></span>
+            <a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a><span
+                class="separator"></span>
+            <span>🕐 Mon-Sat: 8:00 AM - 2:00 PM</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">Facebook</a><a href="#">YouTube</a><a href="#">WhatsApp</a>
+            <span class="separator"></span>
+            <a href="#">English</a> | <a href="#" style="color:var(--accent-light);">اردو</a>
+        </div>
+    </div>
+
+    <!-- نیویگیشن -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">اوریجن آف نالج انسٹیٹیوٹ</a>
+        <ul class="nav-center">
+            <li><a href="index.html">ہوم</a></li>
+            <li><a href="about.html">ہمارے بارے میں</a></li>
+            <li><a href="admissions.html">داخلے</a></li>
+            <li><a href="academics.html" class="active">تعلیمی پروگرام</a></li>
+            <li><a href="faculty.html">اساتذہ</a></li>
+            <li><a href="facilities.html">سہولیات</a></li>
+            <li><a href="gallery.html">گیلری</a></li>
+            <li><a href="news.html">خبریں</a></li>
+            <li><a href="results.html">نتائج</a></li>
+            <li><a href="contact.html">رابطہ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-search-btn">🔍</button>
+            <a href="login.html" class="nav-login-btn">🔐 لاگ ان</a>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+     🦸 پیج ہیرو
+     ══════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="hero-bg-orb orb-1"></div>
+        <div class="hero-bg-orb orb-2"></div>
+        <div class="hero-grid"></div>
+        <div class="breadcrumb">
+            <a href="index.html">ہوم</a><span class="sep">›</span><span>تعلیمی پروگرام</span>
+        </div>
+        <h1><span class="gradient-text">تعلیمی پروگرام</span><br>اور نصاب</h1>
+        <p>نرسری سے میٹرک تک — ہر مرحلے کے لیے جامع نصاب، جدید تدریسی طریقے اور مکمل تعلیمی منصوبہ</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📋 سیکشن 1: نصاب کا جائزہ
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">جائزہ</div>
+            <h2 class="section-title">تعلیمی مراحل ایک نظر میں</h2>
+            <p class="section-desc">چار تعلیمی مراحل — ہر مرحلے میں بچے کی عمر اور صلاحیت کے مطابق نصاب</p>
+        </div>
+
+        <div class="overview-grid">
+            <div class="overview-card reveal delay-1">
+                <div class="ov-icon">🧒</div>
+                <h3>پری اسکول</h3>
+                <div class="ov-classes">پلے گروپ — KG</div>
+                <p>3 سے 5 سال — کھیل کھیل میں سیکھنے کا ماحول، بنیادی ہنر اور تخلیقی سرگرمیاں</p>
+            </div>
+            <div class="overview-card reveal delay-2">
+                <div class="ov-icon">📗</div>
+                <h3>پرائمری</h3>
+                <div class="ov-classes">جماعت 1 — 5</div>
+                <p>بنیادی مہارتوں کی مضبوط بنیاد — اردو، انگریزی، ریاضی، سائنس اور اسلامیات</p>
+            </div>
+            <div class="overview-card reveal delay-3">
+                <div class="ov-icon">📘</div>
+                <h3>مڈل</h3>
+                <div class="ov-classes">جماعت 6 — 8</div>
+                <p>گہرا تعلیمی فہم — مضامین کی تخصص، پریکٹیکل اور تنقیدی سوچ کی ترقی</p>
+            </div>
+            <div class="overview-card reveal delay-4">
+                <div class="ov-icon">📕</div>
+                <h3>سیکنڈری / میٹرک</h3>
+                <div class="ov-classes">جماعت 9 — 10</div>
+                <p>بورڈ امتحانات کی تیاری — سائنس اور آرٹس گروپس، خصوصی کوچنگ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🎓 سیکشن 2: تفصیلی تعلیمی مراحل (ایکارڈین)
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header center reveal">
+                <div class="section-label">تفصیلات</div>
+                <h2 class="section-title">ہر مرحلے کی تفصیل</h2>
+                <p class="section-desc">کسی بھی مرحلے پر کلک کریں اور تفصیلات دیکھیں</p>
+            </div>
+
+            <div class="level-section">
+                <!-- پری اسکول -->
+                <div class="level-card active reveal delay-1" id="levelPreschool">
+                    <div class="level-header" onclick="toggleLevel('levelPreschool')">
+                        <div class="level-icon">🧒</div>
+                        <div class="level-header-text">
+                            <h3>پری اسکول (پلے گروپ — KG)</h3>
+                            <span>عمر 3 سے 5 سال — مونٹیسوری اور ارلی لرننگ</span>
+                        </div>
+                        <div class="level-toggle">▼</div>
+                    </div>
+                    <div class="level-body" id="bodyPreschool">
+                        <div class="level-body-inner">
+                            <p>پری اسکول پروگرام میں بچوں کو کھیل کھیل میں سیکھنے کا ماحول فراہم کیا جاتا ہے۔ مونٹیسوری
+                                طریقہ تعلیم کے مطابق بچوں کی ذہنی، جسمانی اور سماجی نشوونما پر توجہ دی جاتی ہے۔ ہر کلاس
+                                میں زیادہ سے زیادہ 25 بچے ہوتے ہیں تاکہ انفرادی توجہ ممکن ہو۔</p>
+
+                            <h4 style="margin-bottom:16px;font-weight:700;">📚 مضامین اور سرگرمیاں</h4>
+                            <div class="subjects-grid">
+                                <div class="subject-item"><span class="s-icon">🔤</span> فونکس (Phonics)</div>
+                                <div class="subject-item"><span class="s-icon">ا</span> اردو حروف تہجی</div>
+                                <div class="subject-item"><span class="s-icon">🔢</span> بنیادی ریاضی / گنتی</div>
+                                <div class="subject-item"><span class="s-icon">📖</span> ناظرہ قرآن</div>
+                                <div class="subject-item"><span class="s-icon">🎨</span> آرٹ اور رنگ سازی</div>
+                                <div class="subject-item"><span class="s-icon">🎵</span> اناشید / نظمیں</div>
+                                <div class="subject-item"><span class="s-icon">🧩</span> پہیلیاں اور بلاکس</div>
+                                <div class="subject-item"><span class="s-icon">🏃</span> جسمانی سرگرمیاں</div>
+                                <div class="subject-item"><span class="s-icon">🌿</span> ماحولیاتی آگاہی</div>
+                            </div>
+
+                            <div class="level-features">
+                                <span class="level-feature-tag">✓ کھیل سے سیکھنا</span>
+                                <span class="level-feature-tag">✓ مونٹیسوری طریقہ</span>
+                                <span class="level-feature-tag">✓ 25 بچے فی کلاس</span>
+                                <span class="level-feature-tag">✓ تربیت یافتہ ٹیچرز</span>
+                                <span class="level-feature-tag">✓ AC کلاس رومز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- پرائمری -->
+                <div class="level-card reveal delay-2" id="levelPrimary">
+                    <div class="level-header" onclick="toggleLevel('levelPrimary')">
+                        <div class="level-icon">📗</div>
+                        <div class="level-header-text">
+                            <h3>پرائمری (جماعت 1 — 5)</h3>
+                            <span>عمر 5.5 سے 11 سال — بنیادی تعلیمی مہارتیں</span>
+                        </div>
+                        <div class="level-toggle">▼</div>
+                    </div>
+                    <div class="level-body" id="bodyPrimary">
+                        <div class="level-body-inner">
+                            <p>پرائمری سیکشن میں بچوں کی بنیادی تعلیمی مہارتوں کو مضبوط بنایا جاتا ہے۔ اردو، انگریزی،
+                                ریاضی اور سائنس کے ساتھ ساتھ اسلامیات، ناظرہ قرآن اور کمپیوٹر سائنس بھی سکھایا جاتا ہے۔
+                                ماہانہ ٹیسٹ سسٹم سے طلبہ کی پیشرفت ٹریک کی جاتی ہے۔</p>
+
+                            <h4 style="margin-bottom:16px;font-weight:700;">📚 مضامین</h4>
+                            <div class="subjects-grid">
+                                <div class="subject-item"><span class="s-icon">📝</span> اردو</div>
+                                <div class="subject-item"><span class="s-icon">🇬🇧</span> انگریزی</div>
+                                <div class="subject-item"><span class="s-icon">📐</span> ریاضی</div>
+                                <div class="subject-item"><span class="s-icon">🔬</span> جنرل سائنس</div>
+                                <div class="subject-item"><span class="s-icon">🕌</span> اسلامیات</div>
+                                <div class="subject-item"><span class="s-icon">📖</span> ناظرہ قرآن</div>
+                                <div class="subject-item"><span class="s-icon">💻</span> کمپیوٹر سائنس</div>
+                                <div class="subject-item"><span class="s-icon">🌍</span> معاشرتی علوم</div>
+                                <div class="subject-item"><span class="s-icon">🎨</span> آرٹ / لائبریری</div>
+                            </div>
+
+                            <div class="level-features">
+                                <span class="level-feature-tag">✓ ماہانہ ٹیسٹ</span>
+                                <span class="level-feature-tag">✓ اسمارٹ بورڈز</span>
+                                <span class="level-feature-tag">✓ 35 طلبہ فی کلاس</span>
+                                <span class="level-feature-tag">✓ لائبریری پیریڈ</span>
+                                <span class="level-feature-tag">✓ کھیل کے پیریڈ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مڈل -->
+                <div class="level-card reveal delay-3" id="levelMiddle">
+                    <div class="level-header" onclick="toggleLevel('levelMiddle')">
+                        <div class="level-icon">📘</div>
+                        <div class="level-header-text">
+                            <h3>مڈل (جماعت 6 — 8)</h3>
+                            <span>عمر 11 سے 14 سال — تخصص اور گہری سمجھ</span>
+                        </div>
+                        <div class="level-toggle">▼</div>
+                    </div>
+                    <div class="level-body" id="bodyMiddle">
+                        <div class="level-body-inner">
+                            <p>مڈل سیکشن میں مضامین میں گہرائی آتی ہے۔ سائنس کو فزکس، کیمسٹری اور بائیولوجی میں تقسیم
+                                کیا جاتا ہے۔ طلبہ پریکٹیکل لیبز استعمال کرتے ہیں اور تنقیدی سوچ اور تحقیقی مہارتیں
+                                سیکھتے ہیں۔ کیریئر کاؤنسلنگ کا آغاز بھی ہوتا ہے۔</p>
+
+                            <h4 style="margin-bottom:16px;font-weight:700;">📚 مضامین</h4>
+                            <div class="subjects-grid">
+                                <div class="subject-item"><span class="s-icon">📝</span> اردو</div>
+                                <div class="subject-item"><span class="s-icon">🇬🇧</span> انگریزی</div>
+                                <div class="subject-item"><span class="s-icon">📐</span> ریاضی</div>
+                                <div class="subject-item"><span class="s-icon">⚡</span> فزکس</div>
+                                <div class="subject-item"><span class="s-icon">🧪</span> کیمسٹری</div>
+                                <div class="subject-item"><span class="s-icon">🧬</span> بائیولوجی</div>
+                                <div class="subject-item"><span class="s-icon">🕌</span> اسلامیات</div>
+                                <div class="subject-item"><span class="s-icon">🌍</span> معاشرتی علوم / تاریخ</div>
+                                <div class="subject-item"><span class="s-icon">💻</span> کمپیوٹر سائنس</div>
+                            </div>
+
+                            <div class="level-features">
+                                <span class="level-feature-tag">✓ پریکٹیکل لیبز</span>
+                                <span class="level-feature-tag">✓ پروجیکٹ بیسڈ لرننگ</span>
+                                <span class="level-feature-tag">✓ کیریئر کاؤنسلنگ</span>
+                                <span class="level-feature-tag">✓ ماک ٹیسٹ</span>
+                                <span class="level-feature-tag">✓ ہم نصابی سرگرمیاں</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سیکنڈری -->
+                <div class="level-card reveal delay-4" id="levelSecondary">
+                    <div class="level-header" onclick="toggleLevel('levelSecondary')">
+                        <div class="level-icon">📕</div>
+                        <div class="level-header-text">
+                            <h3>سیکنڈری / میٹرک (جماعت 9 — 10)</h3>
+                            <span>عمر 14 سے 16 سال — بورڈ امتحانات کی تیاری</span>
+                        </div>
+                        <div class="level-toggle">▼</div>
+                    </div>
+                    <div class="level-body" id="bodySecondary">
+                        <div class="level-body-inner">
+                            <p>سیکنڈری سیکشن بورڈ امتحانات کی تیاری کا اہم مرحلہ ہے۔ سائنس اور آرٹس دونوں گروپس دستیاب
+                                ہیں۔ خصوصی ماک ٹیسٹ سیریز، اضافی کلاسز اور کیریئر گائیڈنس پروگرام کے ذریعے طلبہ کو بورڈ
+                                میں بہترین نتائج کے لیے تیار کیا جاتا ہے۔</p>
+
+                            <h4 style="margin-bottom:16px;font-weight:700;">📚 سائنس گروپ مضامین</h4>
+                            <div class="subjects-grid">
+                                <div class="subject-item"><span class="s-icon">⚡</span> فزکس</div>
+                                <div class="subject-item"><span class="s-icon">🧪</span> کیمسٹری</div>
+                                <div class="subject-item"><span class="s-icon">📐</span> ریاضی / بائیولوجی</div>
+                                <div class="subject-item"><span class="s-icon">📝</span> اردو</div>
+                                <div class="subject-item"><span class="s-icon">🇬🇧</span> انگریزی</div>
+                                <div class="subject-item"><span class="s-icon">🕌</span> اسلامیات / پاک اسٹڈیز</div>
+                                <div class="subject-item"><span class="s-icon">💻</span> کمپیوٹر سائنس</div>
+                            </div>
+
+                            <div class="level-features">
+                                <span class="level-feature-tag">✓ سائنس + آرٹس گروپ</span>
+                                <span class="level-feature-tag">✓ ماک ٹیسٹ سیریز</span>
+                                <span class="level-feature-tag">✓ اضافی کلاسز</span>
+                                <span class="level-feature-tag">✓ بورڈ فیس شامل</span>
+                                <span class="level-feature-tag">✓ کیریئر گائیڈنس</span>
+                                <span class="level-feature-tag">✓ ماضی پرچے حل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📊 سیکشن 3: مضامین کی مکمل فہرست (ٹیبل)
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">مضامین</div>
+            <h2 class="section-title">مضامین کی تفصیلی فہرست</h2>
+            <p class="section-desc">ہر جماعت میں پڑھائے جانے والے مضامین</p>
+        </div>
+
+        <div class="subjects-table-wrapper reveal">
+            <table class="subjects-table">
+                <thead>
+                    <tr>
+                        <th>مضمون</th>
+                        <th style="text-align:center;">پری اسکول</th>
+                        <th style="text-align:center;">پرائمری</th>
+                        <th style="text-align:center;">مڈل</th>
+                        <th style="text-align:center;">سیکنڈری</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>اردو</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>انگریزی</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>ریاضی</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>اسلامیات</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>ناظرہ قرآن</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="dash-cell">—</td>
+                    </tr>
+                    <tr>
+                        <td>جنرل سائنس</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                        <td class="dash-cell">—</td>
+                        <td class="dash-cell">—</td>
+                    </tr>
+                    <tr>
+                        <td>فزکس</td>
+                        <td class="dash-cell">—</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>کیمسٹری</td>
+                        <td class="dash-cell">—</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>بائیولوجی</td>
+                        <td class="dash-cell">—</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>کمپیوٹر سائنس</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>معاشرتی علوم</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="dash-cell">—</td>
+                    </tr>
+                    <tr>
+                        <td>پاکستان اسٹڈیز</td>
+                        <td class="dash-cell">—</td>
+                        <td class="dash-cell">—</td>
+                        <td class="dash-cell">—</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                    <tr>
+                        <td>آرٹ / مصوری</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="dash-cell">—</td>
+                    </tr>
+                    <tr>
+                        <td>جسمانی تعلیم</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                        <td class="check-cell">✓</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📝 سیکشن 4: امتحانی نظام
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header center reveal">
+                <div class="section-label">امتحانات</div>
+                <h2 class="section-title">امتحانی اور جائزہ نظام</h2>
+                <p class="section-desc">طلبہ کی مسلسل پیشرفت جانچنے کے لیے جامع نظام</p>
+            </div>
+
+            <div class="exam-grid">
+                <div class="exam-card reveal delay-1">
+                    <div class="exam-icon">📋</div>
+                    <h3>ماہانہ ٹیسٹ</h3>
+                    <p>ہر ماہ تمام مضامین کا مختصر ٹیسٹ لیا جاتا ہے۔ نتائج والدین کو SMS اور ایپ کے ذریعے بھیجے جاتے
+                        ہیں۔</p>
+                </div>
+                <div class="exam-card reveal delay-2">
+                    <div class="exam-icon">📝</div>
+                    <h3>سہ ماہی امتحانات</h3>
+                    <p>ہر 3 ماہ بعد باقاعدہ امتحانات ہوتے ہیں۔ رپورٹ کارڈ جاری کیا جاتا ہے اور PTA میٹنگ میں بحث ہوتی
+                        ہے۔</p>
+                </div>
+                <div class="exam-card reveal delay-3">
+                    <div class="exam-icon">🏆</div>
+                    <h3>سالانہ امتحانات</h3>
+                    <p>سال کے آخر میں مکمل نصاب کا جامع امتحان۔ اگلی جماعت میں ترقی کا فیصلہ اسی بنیاد پر ہوتا ہے۔</p>
+                </div>
+                <div class="exam-card reveal delay-1">
+                    <div class="exam-icon">🎯</div>
+                    <h3>ماک ٹیسٹ (9-10)</h3>
+                    <p>جماعت 9 اور 10 کے طلبہ کے لیے بورڈ پیٹرن پر ماک ٹیسٹ سیریز۔ ماضی کے پرچے حل کرائے جاتے ہیں۔</p>
+                </div>
+                <div class="exam-card reveal delay-2">
+                    <div class="exam-icon">📊</div>
+                    <h3>کلاس پارٹسی پیشن</h3>
+                    <p>کلاس میں شرکت، سوالات اور سرگرمیوں میں حصہ لینے کو نمبرات میں شامل کیا جاتا ہے (10% وزن)۔</p>
+                </div>
+                <div class="exam-card reveal delay-3">
+                    <div class="exam-icon">📁</div>
+                    <h3>پروجیکٹ / اسائنمنٹ</h3>
+                    <p>ہر ٹرم میں مضمون کا پروجیکٹ اور اسائنمنٹس دیے جاتے ہیں جو مجموعی نتائج میں شامل ہوتے ہیں۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📊 سیکشن 5: گریڈنگ سسٹم
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">گریڈنگ</div>
+            <h2 class="section-title">گریڈنگ سسٹم</h2>
+            <p class="section-desc">نمبرات کی بنیاد پر گریڈ تفویض کیے جاتے ہیں</p>
+        </div>
+
+        <div class="grading-container reveal">
+            <div class="grade-table-wrapper">
+                <table class="grade-table">
+                    <thead>
+                        <tr>
+                            <th>نمبرات</th>
+                            <th>گریڈ</th>
+                            <th>درجہ</th>
+                            <th>تبصرہ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>90 — 100</td>
+                            <td><span class="grade-badge grade-a">A+</span></td>
+                            <td>ممتاز</td>
+                            <td>شاندار کارکردگی</td>
+                        </tr>
+                        <tr>
+                            <td>80 — 89</td>
+                            <td><span class="grade-badge grade-a">A</span></td>
+                            <td>بہت اچھا</td>
+                            <td>قابل تعریف</td>
+                        </tr>
+                        <tr>
+                            <td>70 — 79</td>
+                            <td><span class="grade-badge grade-b">B</span></td>
+                            <td>اچھا</td>
+                            <td>مزید بہتری ممکن</td>
+                        </tr>
+                        <tr>
+                            <td>60 — 69</td>
+                            <td><span class="grade-badge grade-c">C</span></td>
+                            <td>اوسط</td>
+                            <td>مزید محنت ضروری</td>
+                        </tr>
+                        <tr>
+                            <td>50 — 59</td>
+                            <td><span class="grade-badge grade-d">D</span></td>
+                            <td>کمزور</td>
+                            <td>خصوصی توجہ درکار</td>
+                        </tr>
+                        <tr>
+                            <td>0 — 49</td>
+                            <td><span class="grade-badge grade-f">F</span></td>
+                            <td>نا کامیاب</td>
+                            <td>دوبارہ امتحان</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grading-info">
+                <div class="grading-info-card">
+                    <div class="gi-icon">📊</div>
+                    <div>
+                        <h4>نمبرات کی تقسیم</h4>
+                        <p>سہ ماہی: 25% | نیم سالانہ: 25% | سالانہ: 40% | کلاس ورک: 10%</p>
+                    </div>
+                </div>
+                <div class="grading-info-card">
+                    <div class="gi-icon">📈</div>
+                    <div>
+                        <h4>ترقی کا معیار</h4>
+                        <p>اگلی جماعت میں ترقی کے لیے کم از کم 50% نمبرات لازمی ہیں۔ دو مضامین میں ناکامی پر کنڈیشنل
+                            ترقی دی جاتی ہے۔</p>
+                    </div>
+                </div>
+                <div class="grading-info-card">
+                    <div class="gi-icon">📱</div>
+                    <div>
+                        <h4>والدین کو رپورٹ</h4>
+                        <p>ہر ماہ SMS، ایپ اور ای میل کے ذریعے والدین کو بچے کی تعلیمی رپورٹ بھیجی جاتی ہے۔ آن لائن
+                            پورٹل سے رپورٹ کارڈ ڈاؤنلوڈ ہوتا ہے۔</p>
+                    </div>
+                </div>
+                <div class="grading-info-card">
+                    <div class="gi-icon">🏅</div>
+                    <div>
+                        <h4>پوزیشن ہولڈرز</h4>
+                        <p>ہر جماعت میں پہلی 3 پوزیشنز والے طلبہ کو سالانہ تقریب میں ایوارڈ دیا جاتا ہے۔ 90%+ والوں کے
+                            نام آنر بورڈ پر لگائے جاتے ہیں۔</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     💻 سیکشن 6: ڈیجیٹل لرننگ
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header reveal">
+                <div class="section-label">ڈیجیٹل لرننگ</div>
+                <h2 class="section-title">جدید ٹیکنالوجی سے تعلیم</h2>
+                <p class="section-desc">اوریجن آف نالج انسٹیٹیوٹ میں تعلیم کو جدید ٹیکنالوجی سے جوڑا گیا ہے</p>
+            </div>
+
+            <div class="digital-grid">
+                <div class="digital-image reveal delay-1">💻</div>
+                <div class="digital-features">
+                    <div class="digital-feature reveal delay-1">
+                        <div class="df-icon">📺</div>
+                        <div>
+                            <h4>اسمارٹ بورڈز</h4>
+                            <p>تمام کلاس رومز میں انٹرایکٹو ڈیجیٹل بورڈز — ویڈیوز، تصاویر اور اینیمیشن سے سمجھانا</p>
+                        </div>
+                    </div>
+                    <div class="digital-feature reveal delay-2">
+                        <div class="df-icon">🎥</div>
+                        <div>
+                            <h4>آن لائن کلاسز (LMS)</h4>
+                            <p>لرننگ مینجمنٹ سسٹم سے گھر بیٹھے ریکارڈڈ لیکچرز دیکھیں اور اسائنمنٹس جمع کرائیں</p>
+                        </div>
+                    </div>
+                    <div class="digital-feature reveal delay-3">
+                        <div class="df-icon">📱</div>
+                        <div>
+                            <h4>والدین ایپ</h4>
+                            <p>موبائل ایپ سے حاضری، نمبرات، ہوم ورک اور اساتذہ کے پیغامات دیکھیں</p>
+                        </div>
+                    </div>
+                    <div class="digital-feature reveal delay-4">
+                        <div class="df-icon">🤖</div>
+                        <div>
+                            <h4>روبوٹکس اور کوڈنگ</h4>
+                            <p>مڈل اور سیکنڈری طلبہ کے لیے بنیادی پروگرامنگ اور روبوٹکس کلاسز</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📋 سیکشن 7: ہوم ورک پالیسی
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">ہوم ورک</div>
+            <h2 class="section-title">ہوم ورک اور اسائنمنٹ پالیسی</h2>
+        </div>
+
+        <div class="homework-grid">
+            <div class="hw-card reveal delay-1">
+                <div class="hw-icon">⏰</div>
+                <div>
+                    <h4>پرائمری — 30-45 منٹ روزانہ</h4>
+                    <p>ہلکا ہوم ورک جو بچے خود مکمل کر سکیں۔ مقصد بنیادی مہارتوں کی مشق ہے۔ ہفتے میں ایک دن ہوم ورک فری
+                        ہوتا ہے۔</p>
+                </div>
+            </div>
+            <div class="hw-card reveal delay-2">
+                <div class="hw-icon">📝</div>
+                <div>
+                    <h4>مڈل — 60-90 منٹ روزانہ</h4>
+                    <p>مضمون وار ہوم ورک اور ہفتہ وار اسائنمنٹس۔ تحقیقی پروجیکٹس بھی شامل ہوتے ہیں۔ ایپ پر ہوم ورک اپلوڈ
+                        ہوتا ہے۔</p>
+                </div>
+            </div>
+            <div class="hw-card reveal delay-3">
+                <div class="hw-icon">📚</div>
+                <div>
+                    <h4>سیکنڈری — 90-120 منٹ روزانہ</h4>
+                    <p>بورڈ کی تیاری کے لیے سوالات حل کرنا، ماضی کے پرچے اور ریویژن۔ اضافی پریکٹس ورک شیٹس دی جاتی ہیں۔
+                    </p>
+                </div>
+            </div>
+            <div class="hw-card reveal delay-4">
+                <div class="hw-icon">📲</div>
+                <div>
+                    <h4>آن لائن ہوم ورک سسٹم</h4>
+                    <p>تمام ہوم ورک اسکول ایپ اور LMS پر اپلوڈ ہوتا ہے۔ والدین روزانہ چیک کر سکتے ہیں۔ تاخیر پر
+                        نوٹیفکیشن جاتا ہے۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📅 سیکشن 8: تعلیمی کیلنڈر
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header center reveal">
+                <div class="section-label">کیلنڈر</div>
+                <h2 class="section-title">تعلیمی سال کا خاکہ</h2>
+                <p class="section-desc">سیشن 2025-26 کے اہم واقعات اور تاریخیں</p>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-card reveal delay-1">
+                    <div class="cal-quarter">پہلی سہ ماہی</div>
+                    <div class="cal-months">اپریل — جون</div>
+                    <div class="cal-events">
+                        <div class="cal-event"><span class="cal-dot"></span> نئے سیشن کا آغاز</div>
+                        <div class="cal-event"><span class="cal-dot"></span> والدین ٹیچر میٹنگ</div>
+                        <div class="cal-event"><span class="cal-dot"></span> پہلا ماہانہ ٹیسٹ</div>
+                        <div class="cal-event"><span class="cal-dot"></span> سائنس فیئر</div>
+                        <div class="cal-event"><span class="cal-dot"></span> پہلے سہ ماہی امتحانات</div>
+                    </div>
+                </div>
+                <div class="calendar-card reveal delay-2">
+                    <div class="cal-quarter">دوسری سہ ماہی</div>
+                    <div class="cal-months">جولائی — ستمبر</div>
+                    <div class="cal-events">
+                        <div class="cal-event"><span class="cal-dot"></span> گرمیوں کی تعطیلات</div>
+                        <div class="cal-event"><span class="cal-dot"></span> سمر کیمپ (اختیاری)</div>
+                        <div class="cal-event"><span class="cal-dot"></span> یوم آزادی تقریب</div>
+                        <div class="cal-event"><span class="cal-dot"></span> سالانہ کھیلوں کا دن</div>
+                        <div class="cal-event"><span class="cal-dot"></span> نیم سالانہ امتحانات</div>
+                    </div>
+                </div>
+                <div class="calendar-card reveal delay-3">
+                    <div class="cal-quarter">تیسری سہ ماہی</div>
+                    <div class="cal-months">اکتوبر — دسمبر</div>
+                    <div class="cal-events">
+                        <div class="cal-event"><span class="cal-dot"></span> اقبال ڈے تقریب</div>
+                        <div class="cal-event"><span class="cal-dot"></span> تقریری مقابلے</div>
+                        <div class="cal-event"><span class="cal-dot"></span> آرٹ نمائش</div>
+                        <div class="cal-event"><span class="cal-dot"></span> سردیوں کی تعطیلات</div>
+                        <div class="cal-event"><span class="cal-dot"></span> تیسرے سہ ماہی امتحانات</div>
+                    </div>
+                </div>
+                <div class="calendar-card reveal delay-4">
+                    <div class="cal-quarter">چوتھی سہ ماہی</div>
+                    <div class="cal-months">جنوری — مارچ</div>
+                    <div class="cal-events">
+                        <div class="cal-event"><span class="cal-dot"></span> کشمیر ڈے</div>
+                        <div class="cal-event"><span class="cal-dot"></span> بورڈ امتحانات کی تیاری</div>
+                        <div class="cal-event"><span class="cal-dot"></span> سالانہ امتحانات</div>
+                        <div class="cal-event"><span class="cal-dot"></span> تقریب تقسیم انعامات</div>
+                        <div class="cal-event"><span class="cal-dot"></span> نئے سیشن کے داخلے</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📊 اعداد و شمار
+     ══════════════════════════════════════════ -->
+    <section class="stats-section">
+        <div class="stats-bg-glow"></div>
+        <div class="stats-grid">
+            <div class="reveal delay-1">
+                <div class="stat-number" data-target="14">0</div>
+                <div class="stat-label">مضامین پڑھائے جاتے ہیں</div>
+            </div>
+            <div class="reveal delay-2">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">فیصد بورڈ نتائج</div>
+            </div>
+            <div class="reveal delay-3">
+                <div class="stat-number" data-target="60">0</div>
+                <div class="stat-label">اسمارٹ کلاس رومز</div>
+            </div>
+            <div class="reveal delay-4">
+                <div class="stat-number" data-target="12">0</div>
+                <div class="stat-label">تعلیمی شعبے</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📢 CTA
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="cta-box reveal">
+            <h2>اپنے بچے کو بہترین تعلیم دیں</h2>
+            <p>اوریجن آف نالج انسٹیٹیوٹ کا جامع تعلیمی نصاب آپ کے بچے کو مستقبل کے لیے تیار کرے گا</p>
+            <div class="cta-buttons">
+                <a href="admissions.html" class="btn-primary">ابھی داخلہ لیں ←</a>
+                <a href="downloads.html" class="btn-secondary">نصاب ڈاؤنلوڈ کریں ←</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- نوٹیفکیشن ٹکر -->
+    <div class="ticker-bar">
+        <div class="ticker-content">
+            📢 &nbsp;&nbsp; داخلے کھلے ہیں — سیشن 2025-26 &nbsp;&nbsp;|&nbsp;&nbsp; 📅 سالانہ امتحانات 15 مارچ سے شروع
+            &nbsp;&nbsp;|&nbsp;&nbsp; 🏆 بورڈ امتحانات میں 98% نتائج &nbsp;&nbsp;|&nbsp;&nbsp; 📞 مزید معلومات کے لیے:
+            0300-1234567 &nbsp;&nbsp;|&nbsp;&nbsp; 📢 &nbsp;&nbsp; داخلے کھلے ہیں — سیشن 2025-26
+            &nbsp;&nbsp;|&nbsp;&nbsp; 📅 سالانہ امتحانات 15 مارچ سے شروع &nbsp;&nbsp;|&nbsp;&nbsp; 🏆 بورڈ امتحانات میں
+            98% نتائج &nbsp;&nbsp;|&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <!-- سٹیکی اپلائی بٹن -->
+    <a href="admissions.html" class="sticky-apply-btn">
+        <span class="sticky-apply-icon">📝</span>
+        ابھی داخلہ لیں
+    </a>
+
+    <!-- بیک ٹو ٹاپ بٹن -->
+    <div class="back-to-top" id="backToTop" title="اوپر جائیں">↑</div>
+
+    <!-- ══════════════════════════════════════════
+     🦶 فوٹر
+     ══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">اوریجن آف نالج انسٹیٹیوٹ</div>
+                <p>تعلیم، تربیت اور کردار سازی کا مرکز۔ 2000 سے تعلیمی میدان میں خدمات انجام دے رہا ہے۔</p>
+                <div class="footer-social"><a href="#">f</a><a href="#">▶</a><a href="#">📷</a><a href="#">🐦</a><a
+                        href="#">💬</a></div>
+            </div>
+            <div class="footer-column">
+                <h4>فوری لنکس</h4>
+                <ul>
+                    <li><a href="index.html">ہوم</a></li>
+                    <li><a href="about.html">ہمارے بارے میں</a></li>
+                    <li><a href="admissions.html">داخلے</a></li>
+                    <li><a href="academics.html">تعلیمی پروگرام</a></li>
+                    <li><a href="results.html">نتائج</a></li>
+                    <li><a href="careers.html">ملازمتیں</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>مزید</h4>
+                <ul>
+                    <li><a href="facilities.html">سہولیات</a></li>
+                    <li><a href="gallery.html">گیلری</a></li>
+                    <li><a href="downloads.html">ڈاؤنلوڈز</a></li>
+                    <li><a href="policies.html">پالیسیاں</a></li>
+                    <li><a href="alumni.html">سابق طلبہ</a></li>
+                    <li><a href="contact.html">رابطہ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>رابطہ معلومات</h4>
+                <ul>
+                    <li><a href="tel:+924235761234">📞 042-35761234</a></li>
+                    <li><a href="tel:+923001234567">📱 0300-1234567</a></li>
+                    <li><a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a></li>
+                    <li><a href="#">📍 گلبرگ III، لاہور</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 اوریجن آف نالج انسٹیٹیوٹ۔ جملہ حقوق محفوظ ہیں۔</span>
+            <div class="footer-bottom-links"><a href="privacy.html">رازداری پالیسی</a><a href="terms.html">شرائط و
+                    ضوابط</a><a href="sitemap.html">سائٹ میپ</a></div>
+        </div>
+    </footer>
+
+    <script>
+        // ══════════ بنیادی فنکشنز ══════════
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => { const s = window.scrollY; const d = document.documentElement.scrollHeight - window.innerHeight; scrollProgress.style.width = (s / d) * 100 + '%'; });
+
+        // ══════════════════════════════════════════════
+        // 🧭 نیویگیشن سکرول اور بیک ٹو ٹاپ بٹن
+        // ══════════════════════════════════════════════
+        const navbar = document.getElementById('navbar');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            // Navbar
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+
+            // Back to Top Button
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('active'));
+        document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('active'));
+
+        // ══════════════════════════════════════════════
+        // 👁️ Bi-directional Repeatable Scroll Animation
+        // ══════════════════════════════════════════════
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // کاؤنٹرز
+                    entry.target.querySelectorAll('[data-target]').forEach(c => {
+                        if (!c.classList.contains('counted')) {
+                            c.classList.add('counted');
+                            animateCounter(c);
+                        }
+                    });
+                } else {
+                    // Bi-directional Repeatability: ہر بار غائب ہو
+                    entry.target.classList.remove('visible');
+
+                    // سمت کا تعین (Exit Side)
+                    if (entry.boundingClientRect.top < 0) {
+                        // اوپر سے نکلا (نیچے سکرول کرتے ہوئے) -> اگلی بار اوپر سے آئے گا
+                        entry.target.style.setProperty('--reveal-dist', '-40px');
+                    } else {
+                        // نیچے سے نکلا (اوپر سکرول کرتے ہوئے) -> اگلی بار نیچے سے آئے گا
+                        entry.target.style.setProperty('--reveal-dist', '40px');
+                    }
+
+                    // کاؤنٹرز کو بھی ری سیٹ کریں
+                    entry.target.querySelectorAll('.counted').forEach(el => el.classList.remove('counted'));
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000; const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+                el.textContent = Math.floor(e * target) + (target === 98 ? '%' : '+');
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // ══════════ ایکارڈین (تعلیمی مراحل) ══════════
+        // پہلا پہلے سے کھلا ہو
+        window.addEventListener('DOMContentLoaded', () => {
+            const firstBody = document.getElementById('bodyPreschool');
+            if (firstBody) firstBody.style.maxHeight = firstBody.scrollHeight + 'px';
+        });
+
+        function toggleLevel(id) {
+            const card = document.getElementById(id);
+            const body = card.querySelector('.level-body');
+            const isActive = card.classList.contains('active');
+
+            // سب بند کریں
+            document.querySelectorAll('.level-card').forEach(c => {
+                c.classList.remove('active');
+                c.querySelector('.level-body').style.maxHeight = '0';
+            });
+
+            // اگر بند تھا تو کھولیں
+            if (!isActive) {
+                card.classList.add('active');
+                body.style.maxHeight = body.scrollHeight + 'px';
+            }
+        }
+
+        // ══════════ بٹن ریپل ══════════
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.cssText = `position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px;animation:ripple 0.6s ease-out forwards;pointer-events:none;`;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+        const rs = document.createElement('style');
+        rs.textContent = `@keyframes ripple{from{transform:scale(0);opacity:1;}to{transform:scale(2.5);opacity:0;}}`;
+        document.head.appendChild(rs);
+        // ══════════ کسٹم کرسر لاجک ══════════
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorOutline = document.getElementById('cursorOutline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const addHover = () => document.body.classList.add('cursor-hover');
+        const removeHover = () => document.body.classList.remove('cursor-hover');
+
+        const refreshCursorEvents = () => {
+            const interactive = document.querySelectorAll('a, button, .card, .level-card, .level-header, .nav-logo, .nav-center a, .nav-login-btn, .nav-search-btn, .btn-primary, .btn-secondary');
+            interactive.forEach(el => {
+                el.addEventListener('mouseenter', addHover);
+                el.addEventListener('mouseleave', removeHover);
+            });
+        };
+        refreshCursorEvents();
+
+        // ══════════ NProgress Initialization ══════════
+        NProgress.configure({ showSpinner: false, speed: 600, minimum: 0.3 });
+        NProgress.start();
+        window.addEventListener('load', () => {
+            NProgress.done();
+        });
+
+        // لنکس پر کلک کرنے پر لوڈنگ بار دکھائیں
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') && link.hostname === window.location.hostname && link.getAttribute('target') !== '_blank') {
+                    NProgress.start();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

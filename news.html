@@ -1,0 +1,4501 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خبریں اور تقریبات — اسکول کا نام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'AlQalam Taj Nastaleeq Regular';
+            src: url('Fonts/AlQalam Taj Nastaleeq Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ══════════════════════════════════════════════
+   ماسٹر ڈیزائن سسٹم — بدلنا منع ہے
+   ══════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0d0d0d;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #f5f5f5;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-glow-strong: rgba(99, 102, 241, 0.3);
+            --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #6366f1);
+            --gradient-text: linear-gradient(135deg, #c7d2fe, #a78bfa, #6366f1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px var(--accent-glow);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ══════════ NProgress Custom Styling ══════════ */
+        #nprogress .bar {
+            background: var(--accent-light) !important;
+            height: 3px !important;
+            z-index: 20000 !important;
+        }
+
+        #nprogress .peg {
+            box-shadow: 0 0 10px var(--accent-light), 0 0 5px var(--accent-light) !important;
+        }
+
+        #nprogress .spinner {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', 'AlQalam Taj Nastaleeq Regular', 'Noto Nastaliq Urdu', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        /* سکرول پروگریس */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            z-index: 10000;
+            box-shadow: 0 0 10px var(--accent-glow-strong);
+        }
+
+        /* ══════════════════════════════════════════════
+   ٹاپ یوٹلیٹی بار
+   ══════════════════════════════════════════════ */
+        .top-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            direction: ltr;
+        }
+
+        .top-bar-right,
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .top-bar a:hover {
+            color: var(--accent-light);
+        }
+
+        .top-bar .separator {
+            width: 1px;
+            height: 14px;
+            background: var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+   مین نیویگیشن
+   ══════════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 36px;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+            padding: 12px 60px;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-fast);
+            letter-spacing: 0.3px;
+            padding: 8px 0;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-center a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-center a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-center a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-search-btn {
+            background: none;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            font-size: 1rem;
+        }
+
+        .nav-search-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-login-btn {
+            padding: 8px 20px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ہیمبرگر مینیو (موبائل) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition-fast);
+            border-radius: 2px;
+        }
+
+        /* موبائل مینیو */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(5, 5, 5, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-light);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ══════════════════════════════════════════════
+   نوٹیفکیشن ٹکر
+   ══════════════════════════════════════════════ */
+        .ticker-bar {
+            background: var(--accent);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 126px;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+           نیوز ٹکر (News Ticker)
+           ══════════════════════════════════════════════ */
+        .news-ticker {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 60px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+            position: relative;
+            z-index: 999;
+            margin-top: 126px;
+            /* Below navbar */
+        }
+
+        .ticker-label {
+            background: var(--gradient-1);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            letter-spacing: 1px;
+            animation: tickerPulse 2s ease-in-out infinite;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        @keyframes tickerPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 var(--accent-glow-strong);
+            }
+
+            50% {
+                box-shadow: 0 0 15px 5px var(--accent-glow);
+            }
+        }
+
+        .ticker-content {
+            overflow: hidden;
+            flex: 1;
+            position: relative;
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+
+        .ticker-scroll {
+            display: flex;
+            gap: 80px;
+            animation: tickerSlide 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-scroll span {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ticker-scroll span::before {
+            content: '◆';
+            color: var(--accent);
+            font-size: 0.5rem;
+        }
+
+        @keyframes tickerSlide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ticker-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        @media (max-width: 768px) {
+            .news-ticker {
+                padding: 8px 24px;
+                margin-top: 80px;
+
+                .navbar {
+                    top: 0;
+                }
+
+                .ticker-bar {
+                    margin-top: 80px;
+                }
+
+                .navbar {
+                    top: 0;
+                }
+
+            }
+
+            .ticker-label {
+                font-size: 0.65rem;
+                padding: 3px 12px;
+            }
+
+            .ticker-scroll span {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+           ہیرو سیکشن
+           ══════════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .hero-bg-orb.orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            top: 10%;
+            right: 15%;
+        }
+
+        .hero-bg-orb.orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #8b5cf6;
+            bottom: 20%;
+            left: 10%;
+            animation-delay: -5s;
+        }
+
+        .hero-bg-orb.orb-3 {
+            width: 200px;
+            height: 200px;
+            background: #06b6d4;
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(40px, 10px) scale(1.05);
+            }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.3s forwards;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.5);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s 0.5s forwards;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 50px;
+            font-weight: 400;
+            line-height: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s 0.7s forwards;
+            position: relative;
+            z-index: 1;
+            font-family: 'AlQalam Taj Nastaleeq Regular', sans-serif;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            opacity: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            transform: translateY(30px);
+            animation: fadeInUp 1s 0.9s forwards;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* بٹنز */
+        .btn-primary {
+            padding: 16px 36px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow), var(--shadow-md);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-secondary {
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-glass);
+            transform: translateY(-3px);
+        }
+
+        /* سکرول انڈیکیٹر */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeInUp 1s 1.2s forwards;
+            position: relative;
+            z-index: 1;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            writing-mode: vertical-rl;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: var(--accent-light);
+            animation: scrolldown 2s ease-in-out infinite;
+        }
+
+        @keyframes scrolldown {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(200%);
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+           گلوئنگ گلوبل بٹنز (Sticky Apply & Back to Top)
+           ══════════════════════════════════════════════ */
+        .sticky-apply-btn {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) translateX(calc(100% - 40px));
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px 12px 16px;
+            border-radius: 30px 0 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: -5px 0 20px rgba(99, 102, 241, 0.4);
+            z-index: 999;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+        }
+
+        .sticky-apply-btn:hover {
+            transform: translateY(-50%) translateX(0);
+            box-shadow: -8px 0 30px rgba(99, 102, 241, 0.6);
+            padding-right: 30px;
+        }
+
+        .sticky-apply-icon {
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+           کسٹم کرسر (Custom Cursor)
+           ══════════════════════════════════════════════ */
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .custom-cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, border-color 0.3s, border-width 0.3s, background-color 0.3s;
+        }
+
+        /* جب ماؤس کسی لنک پر ہو (Hover State) */
+        body.cursor-hover .custom-cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        body.cursor-hover .custom-cursor-outline {
+            width: 65px;
+            height: 65px;
+            border-color: rgba(255, 255, 255, 0.4);
+            border-width: 1px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+        }
+
+        /* موبائل پر کرسر چھپائیں */
+        @media (max-width: 1024px) {
+
+            .custom-cursor-dot,
+            .custom-cursor-outline {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* ڈیفالٹ کرسر چھپائیں */
+        a,
+        button,
+        .card,
+        .tab-btn {
+            cursor: none;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                top: -50%;
+            }
+
+            100% {
+                top: 150%;
+            }
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            width: 100%;
+            height: 50%;
+            background: var(--accent);
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                top: -50%;
+            }
+
+            100% {
+                top: 150%;
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+   فوری لنکس بار
+   ══════════════════════════════════════════════ */
+        .quick-links {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 60px;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+
+        .quick-link-item {
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: var(--transition-fast);
+            border-left: 1px solid var(--border-subtle);
+            position: relative;
+        }
+
+        .quick-link-item:last-child {
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .quick-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .quick-link-item:hover {
+            color: var(--text-primary);
+            background: var(--bg-glass);
+        }
+
+        .quick-link-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ══════════════════════════════════════════════
+   عام سیکشن اسٹائلز
+   ══════════════════════════════════════════════ */
+        .section {
+            padding: 120px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.9;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        .section-header.center .section-desc {
+            margin: 0 auto;
+        }
+
+        .section-header.center .section-label {
+            justify-content: center;
+        }
+
+        /* ══════════════════════════════════════════════
+   خوش آمدید / پرنسپل سیکشن
+   ══════════════════════════════════════════════ */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .welcome-image {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .welcome-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .welcome-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+        }
+
+        .welcome-image::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-lg);
+            opacity: 0.3;
+            filter: blur(30px);
+        }
+
+        .welcome-text h3 {
+            font-size: 1.1rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text blockquote {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 2;
+            margin: 20px 0;
+            padding-right: 20px;
+            border-right: 3px solid var(--accent);
+            font-style: italic;
+        }
+
+        .welcome-signature {
+            margin-top: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .welcome-signature span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        /* ══════════════════════════════════════════════
+   ہم کیوں مختلف ہیں (Features - Bento Grid)
+   ══════════════════════════════════════════════ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: minmax(280px, auto);
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(43, 43, 43, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        /* Bento Span Classes */
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .row-2 {
+            grid-row: span 2;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0.6;
+            transition: var(--transition-smooth);
+        }
+
+        .card:hover::after {
+            opacity: 0.8;
+            background: linear-gradient(to top, var(--accent-glow), transparent);
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg), 0 0 30px var(--accent-glow);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .card:hover .card-icon {
+            background: var(--gradient-1);
+            transform: scale(1.1) rotate(5deg);
+            color: white;
+            border-color: transparent;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transition: var(--transition-fast);
+        }
+
+        .card:hover p {
+            color: var(--text-primary);
+        }
+
+        /* Responsive Bento */
+        @media(max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .span-2 {
+                grid-column: span 1;
+            }
+
+            /* Specific tweaks for tablet if needed */
+        }
+
+        @media(max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto;
+            }
+
+            .row-2 {
+                grid-row: span 1;
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+   تعلیمی پروگرام (Tabs)
+   ══════════════════════════════════════════════ */
+        .programs-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: white;
+        }
+
+        .program-content {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+        }
+
+        .program-content.active {
+            display: block;
+        }
+
+        .program-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .program-content p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .program-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .program-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .program-feature .check {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        /* ══════════════════════════════════════════════
+   اعداد و شمار
+   ══════════════════════════════════════════════ */
+        .stats-section {
+            padding: 100px 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section .stats-bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ══════════════════════════════════════════════
+   پروگرامز سیکشن 
+   ══════════════════════════════════════════════ */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: rgba(15, 15, 15, 0.5);
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: skewX(-20deg);
+            transition: 0.7s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.2);
+            background: rgba(20, 20, 20, 0.7);
+        }
+
+        .glass-card:hover::before {
+            left: 200%;
+        }
+
+        /* ══════════════════════════════════════════════
+   تازہ ترین خبریں
+   ══════════════════════════════════════════════ */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--bg-card-hover), var(--bg-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, var(--bg-card));
+        }
+
+        .news-body {
+            padding: 24px;
+        }
+
+        .news-date {
+            font-size: 0.78rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .news-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: var(--transition-fast);
+        }
+
+        .news-link:hover {
+            gap: 10px;
+        }
+
+        /* ══════════════════════════════════════════════
+   آنے والی تقریبات
+   ══════════════════════════════════════════════ */
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .event-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateX(-8px);
+        }
+
+        .event-date-box {
+            min-width: 70px;
+            text-align: center;
+            padding: 12px;
+            background: var(--accent-glow);
+            border-radius: var(--radius-md);
+        }
+
+        .event-day {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-light);
+            line-height: 1;
+        }
+
+        .event-month {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .event-info h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .event-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .event-time {
+            margin-right: auto;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: var(--bg-glass);
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+   فوٹو گیلری پریویو
+   ══════════════════════════════════════════════ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+            font-size: 4rem;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-lg);
+            z-index: 2;
+        }
+
+        .gallery-item::after {
+            content: '🔍';
+            position: absolute;
+            inset: 0;
+            background: rgba(99, 102, 241, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* ══════════════════════════════════════════════
+   ویڈیو سیکشن
+   ══════════════════════════════════════════════ */
+        .video-section-bg {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-play-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .video-container:hover .video-play-btn {
+            transform: scale(1.15);
+            box-shadow: 0 0 60px var(--accent-glow-strong);
+        }
+
+        /* ══════════════════════════════════════════════
+   والدین کی آراء (Testimonials)
+   ══════════════════════════════════════════════ */
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            text-align: center;
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--text-primary);
+            font-style: italic;
+            margin-bottom: 24px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* ══════════════════════════════════════════════
+   شراکت دار / وابستگی
+   ══════════════════════════════════════════════ */
+        .partners-track {
+            display: flex;
+            gap: 60px;
+            animation: scrollPartners 20s linear infinite;
+            align-items: center;
+        }
+
+        .partner-logo {
+            min-width: 120px;
+            height: 60px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 0 20px;
+            white-space: nowrap;
+            transition: var(--transition-fast);
+        }
+
+        .partner-logo:hover {
+            border-color: var(--border-hover);
+            color: var(--text-secondary);
+        }
+
+        @keyframes scrollPartners {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partners-overflow {
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* ══════════════════════════════════════════════
+   نیوز لیٹر
+   ══════════════════════════════════════════════ */
+        .newsletter-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 60px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-glow), transparent, var(--accent-glow), transparent);
+            animation: rotateBorder 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes rotateBorder {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .newsletter-box>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-box p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 14px 20px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ══════════════════════════════════════════════
+   نقشہ + رابطہ
+   ══════════════════════════════════════════════ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-map {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            min-height: 350px;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-fast);
+        }
+
+        .contact-info-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-info-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ══════════════════════════════════════════════
+   فوٹر
+   ══════════════════════════════════════════════ */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 60px 40px;
+            background: var(--bg-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-about .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .footer-about p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            background: var(--accent-glow);
+        }
+
+        .footer-column h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-column ul a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-column ul a:hover {
+            color: var(--text-primary);
+            padding-right: 6px;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ══════════════════════════════════════════════
+   Scroll Reveal
+   ══════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(var(--reveal-dist, 30px));
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* "مزید" بٹن wrapper */
+        .section-footer {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* ══════════════════════════════════════════════
+   ریسپانسو
+   ══════════════════════════════════════════════ */
+        @media (max-width:1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(2, 180px);
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width:768px) {
+            .top-bar {
+                display: none;
+            }
+
+            .navbar {
+                padding: 16px 24px;
+            }
+
+            .navbar.scrolled {
+                padding: 10px 24px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .nav-actions .nav-search-btn {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: 80px 24px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-section {
+                padding: 80px 24px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .welcome-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-features {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 150px);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-links {
+                flex-wrap: wrap;
+                padding: 0 24px;
+            }
+
+            .quick-link-item {
+                flex: 1;
+                min-width: 140px;
+                justify-content: center;
+                font-size: 0.8rem;
+                padding: 14px 16px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .event-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .event-time {
+                margin: 8px auto 0;
+            }
+
+            .footer {
+                padding: 60px 24px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .testimonial-card {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width:480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+           🔍 سرچ موڈل (Search Modal)
+           ══════════════════════════════════════════════ */
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 99999;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding-top: 100px;
+        }
+
+        .search-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-wrapper {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            padding-top: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: translateY(-50px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .search-modal.active .search-wrapper {
+            transform: translateY(0) scale(1);
+        }
+
+        .search-close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            padding: 5px;
+        }
+
+        .search-close-btn:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .search-input-box {
+            position: relative;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 45px 15px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            color: white;
+            font-size: 1.1rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow-strong);
+        }
+
+        .search-icon-inside {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        .search-results-box {
+            max-height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 5px;
+        }
+
+        .search-results-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .search-results-box::-webkit-scrollbar-thumb {
+            background: var(--border-hover);
+            border-radius: 10px;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid transparent;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        .search-result-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .search-result-icon {
+            font-size: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-result-text h4 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .search-result-text p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- فلٹر بٹنز --- */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            background: var(--bg-glass);
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* --- خبروں کی گرڈ --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* --- خبر کارڈ --- */
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .news-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-card:hover::before {
+            opacity: 1;
+        }
+
+        .news-card-image {
+            width: 100%;
+            height: 220px;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .news-card-image .placeholder-icon {
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .news-card-image .news-category-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-news {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-event {
+            background: #22c55e;
+            color: white;
+        }
+
+        .badge-announcement {
+            background: #f59e0b;
+            color: #000;
+        }
+
+        .badge-press {
+            background: #ef4444;
+            color: white;
+        }
+
+        .badge-achievement {
+            background: #06b6d4;
+            color: white;
+        }
+
+        .news-card-image .news-date-overlay {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .news-date-overlay .date-day {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-light);
+            display: block;
+        }
+
+        .news-date-overlay .date-month {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .news-card-body {
+            padding: 28px;
+        }
+
+        .news-card-body .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .news-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .news-card-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            line-height: 1.4;
+            transition: var(--transition-fast);
+        }
+
+        .news-card:hover .news-card-body h3 {
+            color: var(--accent-light);
+        }
+
+        .news-card-body .news-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-card-body .read-more {
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .news-card-body .read-more:hover {
+            gap: 12px;
+            color: var(--accent);
+        }
+
+        /* --- فیچرڈ نیوز (بڑی خبر) --- */
+        .featured-news {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 80px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .featured-news::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .featured-news:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .featured-news:hover::before {
+            opacity: 1;
+        }
+
+        .featured-image {
+            min-height: 400px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-image .placeholder-icon {
+            font-size: 5rem;
+            opacity: 0.2;
+        }
+
+        .featured-image .featured-badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: var(--gradient-1);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .featured-content {
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-content .news-category-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .featured-content h2 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .featured-content .featured-excerpt {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .featured-content .featured-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        .featured-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- آنے والی تقریبات --- */
+        .events-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .events-section .section {
+            padding: 120px 60px;
+        }
+
+        .events-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .event-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 30px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .event-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateX(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .event-item:hover::after {
+            opacity: 1;
+        }
+
+        .event-date-box {
+            text-align: center;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .event-item:hover .event-date-box {
+            background: var(--accent-glow-strong);
+        }
+
+        .event-date-box .event-day {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .event-date-box .event-month {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .event-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .event-info .event-details {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .event-details span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .event-action .btn-add-calendar {
+            padding: 10px 20px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .event-action .btn-add-calendar:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        /* --- تقریبات کیلنڈر ویو --- */
+        .calendar-section {
+            margin-top: 80px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .calendar-nav button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-nav button:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+        }
+
+        .calendar-month-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            padding: 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-subtle);
+        }
+
+        .calendar-day.today {
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            font-weight: 700;
+            border-color: var(--accent);
+        }
+
+        .calendar-day.has-event {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-top: 4px;
+        }
+
+        .calendar-day.empty {
+            opacity: 0.2;
+            cursor: default;
+        }
+
+        /* --- نیوز لیٹر آرکائیو --- */
+        .newsletter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .newsletter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 30px 24px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .newsletter-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .newsletter-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: var(--accent-glow);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-card:hover .newsletter-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .newsletter-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .newsletter-card .nl-date {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 16px;
+        }
+
+        .newsletter-card .nl-download {
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .newsletter-card .nl-download:hover {
+            color: var(--accent);
+            gap: 10px;
+        }
+
+        /* --- پریس ریلیز --- */
+        .press-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .press-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .press-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateX(-5px);
+        }
+
+        .press-item-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .press-date {
+            color: var(--accent-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            min-width: 90px;
+        }
+
+        .press-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .press-item .press-arrow {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: var(--transition-fast);
+        }
+
+        .press-item:hover .press-arrow {
+            color: var(--accent-light);
+            transform: translateX(-4px);
+        }
+
+        /* --- نیوز لیٹر سبسکرپشن --- */
+        .subscribe-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .subscribe-box {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .subscribe-box h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .subscribe-box p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .subscribe-form input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .subscribe-form input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* --- پیجینیشن --- */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 60px;
+        }
+
+        .pagination button {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: inherit;
+        }
+
+        .pagination button:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .pagination button.active {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* --- اعداد و شمار --- */
+        .stats-section {
+            padding: 100px 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* --- فوٹر --- */
+        .footer {
+            padding: 80px 60px 40px;
+            border-top: 1px solid var(--border-subtle);
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col ul a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent-light);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* --- Scroll Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* --- Section Divider --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .section-label {
+            justify-content: center;
+        }
+
+        .section-header .section-desc {
+            margin: 0 auto;
+        }
+
+        /* --- Load More Button --- */
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* --- ریسپانسو --- */
+        @media (max-width: 1024px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .newsletter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-news {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                min-height: 300px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-ticker {
+                padding: 10px 20px;
+            }
+
+            .navbar {
+                padding: 16px 24px;
+                top: 36px;
+            }
+
+            .navbar.scrolled {
+                padding: 12px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero {
+                padding: 160px 20px 60px;
+                min-height: 60vh;
+            }
+
+            .section {
+                padding: 80px 24px;
+            }
+
+            .events-section .section {
+                padding: 80px 24px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-item {
+                grid-template-columns: 80px 1fr;
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .event-action {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-section {
+                padding: 80px 24px;
+            }
+
+            .calendar-grid {
+                gap: 2px;
+            }
+
+            .calendar-day {
+                font-size: 0.75rem;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .press-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .press-item-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .pagination button {
+                width: 38px;
+                height: 38px;
+                font-size: 0.8rem;
+            }
+
+            .footer {
+                padding: 60px 24px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .filter-bar {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .calendar-day-header {
+                font-size: 0.6rem;
+                padding: 8px 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- کسٹم کرسر ایلیمنٹس -->
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+    <div class="custom-cursor-outline" id="cursorOutline"></div>
+
+    <!-- سکرول پروگریس بار -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- موبائل مینیو -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="menuClose">✕</button>
+        <a href="index.html">🏠 ہوم</a>
+        <a href="about.html">📖 ہمارے بارے میں</a>
+        <a href="admissions.html">📝 داخلے</a>
+        <a href="academics.html">🎓 تعلیمی پروگرام</a>
+        <a href="faculty.html">👨‍🏫 اساتذہ</a>
+        <a href="facilities.html">🏊 سہولیات</a>
+        <a href="gallery.html">🖼️ گیلری</a>
+        <a href="news.html">📰 خبریں</a>
+        <a href="results.html">🏆 نتائج</a>
+        <a href="contact.html">📞 رابطہ</a>
+        <a href="login.html" style="color:var(--accent-light);">🔐 لاگ ان</a>
+    </div>
+
+    <!-- ٹاپ یوٹلیٹی بار -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <a href="tel:+923001234567">📞 0300-1234567</a>
+            <span class="separator"></span>
+            <a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a>
+            <span class="separator"></span>
+            <span>🕐 Mon-Sat: 8:00 AM - 2:00 PM</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">Facebook</a>
+            <a href="#">YouTube</a>
+            <a href="#">WhatsApp</a>
+            <span class="separator"></span>
+            <a href="#">English</a> | <a href="#" style="color:var(--accent-light);">اردو</a>
+        </div>
+    </div>
+
+
+    <!-- نیویگیشن -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">اوریجن آف نالج انسٹیٹیوٹ</div>
+
+        <ul class="nav-center">
+            <li><a href="index.html">ہوم</a></li>
+            <li><a href="about.html">ہمارے بارے میں</a></li>
+            <li><a href="admissions.html">داخلے</a></li>
+            <li><a href="academics.html">تعلیمی پروگرام</a></li>
+            <li><a href="faculty.html">اساتذہ</a></li>
+            <li><a href="facilities.html">سہولیات</a></li>
+            <li><a href="gallery.html">گیلری</a></li>
+            <li><a href="news.html" class="active">خبریں</a></li>
+            <li><a href="results.html">نتائج</a></li>
+            <li><a href="contact.html">رابطہ</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="nav-search-btn">🔍</button>
+            <a href="login.html" class="nav-login-btn">🔐 لاگ ان</a>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- نیوز ٹکر -->
+    <div class="news-ticker">
+        <div class="ticker-label">📢 تازہ ترین اعلان</div>
+        <div class="ticker-content">
+            <div class="ticker-scroll" id="tickerScroll">
+                <span>سالانہ امتحانات 15 مارچ سے شروع ہو رہے ہیں۔ تمام طلبہ رولنمبر سلپس ڈاؤنلوڈ کر لیں۔</span>
+                <span>سائنس فیئر 2025 کی رجسٹریشن کھل گئی ہے۔ آخری تاریخ 10 اپریل ہے۔</span>
+                <span>نئے سیشن 2025-26 کے داخلے شروع ہو چکے ہیں۔ ابھی اپلائی کریں۔</span>
+                <span>ہمارے اسکول کی فٹ بال ٹیم نے ضلعی چیمپئن شپ جیت لی!</span>
+                <!-- Duplicate for seamless loop -->
+                <span>سالانہ امتحانات 15 مارچ سے شروع ہو رہے ہیں۔ تمام طلبہ رولنمبر سلپس ڈاؤنلوڈ کر لیں۔</span>
+                <span>سائنس فیئر 2025 کی رجسٹریشن کھل گئی ہے۔ آخری تاریخ 10 اپریل ہے۔</span>
+                <span>نئے سیشن 2025-26 کے داخلے شروع ہو چکے ہیں۔ ابھی اپلائی کریں۔</span>
+                <span>ہمارے اسکول کی فٹ بال ٹیم نے ضلعی چیمپئن شپ جیت لی!</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg-orb orb-1"></div>
+        <div class="hero-bg-orb orb-2"></div>
+        <div class="hero-bg-orb orb-3"></div>
+        <div class="hero-grid"></div>
+
+        <div class="hero-badge">
+            <span class="dot"></span>
+            تازہ ترین خبریں اور تقریبات
+        </div>
+
+        <h1>
+            <span class="gradient-text">خبریں</span> اور تقریبات
+        </h1>
+
+        <p class="hero-subtitle">
+            ہمارے اسکول کی تمام تازہ ترین خبریں، آنے والی تقریبات، اعلانات اور نیوز لیٹرز — سب ایک جگہ پر۔ ہمیشہ باخبر
+            رہیں!
+        </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--         فیچرڈ خبر (نمایاں خبر)            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="section">
+        <div class="featured-news reveal">
+            <div class="featured-image">
+                <div class="placeholder-icon">📰</div>
+                <div class="featured-badge">⭐ نمایاں خبر</div>
+            </div>
+            <div class="featured-content">
+                <div class="news-category-tag">◆ اہم اعلان</div>
+                <h2>سالانہ تقریب تقسیم انعامات 2025 کی تاریخ کا اعلان</h2>
+                <p class="featured-excerpt">
+                    اسکول انتظامیہ نے سالانہ تقریب تقسیم انعامات 2025 کی تاریخ کا باضابطہ اعلان کر دیا ہے۔ اس سال کی
+                    تقریب 20 اپریل 2025 کو اسکول آڈیٹوریم میں منعقد ہوگی۔ تمام والدین اور طلبہ کو خصوصی دعوت دی جاتی ہے۔
+                    تقریب میں تعلیمی، کھیلوں اور ہم نصابی سرگرمیوں میں نمایاں کارکردگی دکھانے والے طلبہ کو ایوارڈز سے
+                    نوازا جائے گا۔
+                </p>
+                <div class="featured-meta">
+                    <span>📅 15 مارچ 2025</span>
+                    <span>👤 اسکول انتظامیہ</span>
+                    <span>⏱️ 3 منٹ مطالعہ</span>
+                </div>
+                <a href="#" class="btn-primary">مکمل خبر پڑھیں ←</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          تازہ ترین خبریں                   -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="section" style="padding-top: 0;">
+        <div class="section-header reveal">
+            <div class="section-label">تازہ ترین خبریں</div>
+            <h2 class="section-title">ہماری <span class="gradient-text">خبریں</span></h2>
+            <p class="section-desc">
+                اسکول کی تمام تازہ ترین خبریں، اعلانات اور اپ ڈیٹس یہاں دیکھیں
+            </p>
+        </div>
+
+        <!-- فلٹر بار -->
+        <div class="filter-bar reveal delay-1">
+            <button class="filter-btn active" data-filter="all">تمام</button>
+            <button class="filter-btn" data-filter="news">📰 خبریں</button>
+            <button class="filter-btn" data-filter="event">🎉 تقریبات</button>
+            <button class="filter-btn" data-filter="announcement">📢 اعلانات</button>
+            <button class="filter-btn" data-filter="achievement">🏆 کامیابیاں</button>
+            <button class="filter-btn" data-filter="press">📋 پریس ریلیز</button>
+        </div>
+
+        <!-- خبروں کی گرڈ -->
+        <div class="news-grid" id="newsGrid">
+
+            <!-- خبر 1 -->
+            <div class="news-card reveal delay-1" data-category="achievement">
+                <div class="news-card-image">
+                    <div class="placeholder-icon">🏆</div>
+                    <span class="news-category-badge badge-achievement">کامیابی</span>
+                    <div class="news-date-overlay">
+                        <span class="date-day">12</span>
+                        <span class="date-month">مارچ</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-meta">
+                        <span>👤 تعلیمی شعبہ</span>
+                        <span>⏱️ 2 منٹ</span>
+                    </div>
+                    <h3>ہمارے طلبہ نے قومی سائنس اولمپیاڈ میں گولڈ میڈل جیت لیا</h3>
+                    <p class="news-excerpt">
+                        قومی سائنس اولمپیاڈ 2025 میں ہمارے اسکول کے تین طلبہ نے گولڈ میڈل حاصل کیا۔ جماعت دہم کے احمد
+                        علی نے فزکس میں پہلی پوزیشن حاصل کی۔
+                    </p>
+                    <a href="#" class="read-more">مکمل پڑھیں ←</a>
+                </div>
+            </div>
+
+            <!-- خبر 2 -->
+            <div class="news-card reveal delay-2" data-category="event">
+                <div class="news-card-image">
+                    <div class="placeholder-icon">🎭</div>
+                    <span class="news-category-badge badge-event">تقریب</span>
+                    <div class="news-date-overlay">
+                        <span class="date-day">10</span>
+                        <span class="date-month">مارچ</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-meta">
+                        <span>👤 ثقافتی شعبہ</span>
+                        <span>⏱️ 3 منٹ</span>
+                    </div>
+                    <h3>سالانہ ثقافتی تقریب میں طلبہ کی شاندار پرفارمنس</h3>
+                    <p class="news-excerpt">
+                        اسکول کی سالانہ ثقافتی تقریب میں طلبہ نے تقریری مقابلوں، نعت خوانی اور ڈرامے میں بھرپور حصہ لیا۔
+                        تقریب میں والدین کی بڑی تعداد نے شرکت کی۔
+                    </p>
+                    <a href="#" class="read-more">مکمل پڑھیں ←</a>
+                </div>
+            </div>
+
+            <!-- خبر 3 -->
+            <div class="news-card reveal delay-3" data-category="announcement">
+                <div class="news-card-image">
+                    <div class="placeholder-icon">📢</div>
+                    <span class="news-category-badge badge-announcement">اعلان</span>
+                    <div class="news-date-overlay">
+                        <span class="date-day">08</span>
+                        <span class="date-month">مارچ</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-meta">
+                        <span>👤 انتظامیہ</span>
+                        <span>⏱️ 1 منٹ</span>
+                    </div>
+                    <h3>نئے سیشن 2025-26 کے داخلوں کا اعلان</h3>
+                    <p class="news-excerpt">
+                        نئے تعلیمی سیشن 2025-26 کے لیے تمام جماعتوں میں داخلے شروع ہو چکے ہیں۔ دلچسپی رکھنے والے والدین
+                        آن لائن فارم بھر سکتے ہیں۔
+                    </p>
+                    <a href="#" class="read-more">مکمل پڑھیں ←</a>
+                </div>
+            </div>
+
+            <!-- خبر 4 -->
+            <div class="news-card reveal delay-1" data-category="news">
+                <div class="news-card-image">
+                    <div class="placeholder-icon">🏫</div>
+                    <span class="news-category-badge badge-news">خبر</span>
+                    <div class="news-date-overlay">
+                        <span class="date-day">05</span>
+                        <span class="date-month">مارچ</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-meta">
+                        <span>👤 IT شعبہ</span>
+                        <span>⏱️ 2 منٹ</span>
+                    </div>
+                    <h3>نئی اسمارٹ کلاسز کا افتتاح — ڈیجیٹل لرننگ کا آغاز</h3>
+                    <p class="news-excerpt">
+                        اسکول میں 10 نئے اسمارٹ کلاس رومز کا افتتاح کیا گیا ہے جن میں ڈیجیٹل بورڈز، پروجیکٹرز اور ہائی
+                        سپیڈ انٹرنیٹ کی سہولت فراہم کی گئی ہے۔
+                    </p>
+                    <a href="#" class="read-more">مکمل پڑھیں ←</a>
+                </div>
+            </div>
+
+            <!-- خبر 5 -->
+            <div class="news-card reveal delay-2" data-category="achievement">
+                <div class="news-card-image">
+                    <div class="placeholder-icon">⚽</div>
+                    <span class="news-category-badge badge-achievement">کامیابی</span>
+                    <div class="news-date-overlay">
+                        <span class="date-day">01</span>
+                        <span class="date-month">مارچ</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-meta">
+                        <span>👤 کھیلوں کا شعبہ</span>
+                        <span>⏱️ 2 منٹ</span>
+                    </div>
+                    <h3>فٹ بال ٹیم نے ضلعی مقابلے میں فائنل میں جگہ بنا لی</h3>
+                    <p class="news-excerpt">
+                        ہماری اسکول فٹ بال ٹیم نے ضلعی سطح کے مقابلے میں شاندار کارکردگی دکھاتے ہوئے فائنل میں جگہ بنا
+                        لی۔ فائنل 20 مارچ کو کھیلا جائے گا۔
+                    </p>
+                    <a href="#" class="read-more">مکمل پڑھیں ←</a>
+                </div>
+            </div>
+
+            <!-- خبر 6 -->
+            <div class="news-card reveal delay-3" data-category="event">
+                <div class="news-card-image">
+                    <div class="placeholder-icon">🌳</div>
+                    <span class="news-category-badge badge-event">تقریب</span>
+                    <div class="news-date-overlay">
+                        <span class="date-day">25</span>
+                        <span class="date-month">فروری</span>
+                    </div>
+                </div>
+                <div class="news-card-body">
+                    <div class="news-meta">
+                        <span>👤 ماحولیاتی کلب</span>
+                        <span>⏱️ 2 منٹ</span>
+                    </div>
+                    <h3>شجر کاری مہم — طلبہ نے 500 پودے لگائے</h3>
+                    <p class="news-excerpt">
+                        ماحولیاتی کلب کی قیادت میں شجر کاری مہم کا اہتمام کیا گیا جس میں طلبہ نے اسکول احاطے اور
+                        گردونواح میں 500 سے زائد پودے لگائے۔
+                    </p>
+                    <a href="#" class="read-more">مکمل پڑھیں ←</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- پیجینیشن -->
+        <div class="pagination reveal">
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>→</button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--         آنے والی تقریبات                   -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="events-section">
+        <div class="section">
+            <div class="section-header reveal">
+                <div class="section-label">آنے والی تقریبات</div>
+                <h2 class="section-title">تقریبات کا <span class="gradient-text">شیڈول</span></h2>
+                <p class="section-desc">
+                    آنے والے دنوں اور ہفتوں میں ہونے والی اہم تقریبات اور پروگرامز
+                </p>
+            </div>
+
+            <div class="events-timeline">
+
+                <!-- تقریب 1 -->
+                <div class="event-item reveal delay-1">
+                    <div class="event-date-box">
+                        <div class="event-day">20</div>
+                        <div class="event-month">مارچ</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>📋 سالانہ امتحانات کا آغاز</h3>
+                        <div class="event-details">
+                            <span>🕐 صبح 8:00 بجے</span>
+                            <span>📍 تمام کلاس رومز</span>
+                        </div>
+                    </div>
+                    <div class="event-action">
+                        <button class="btn-add-calendar">📅 کیلنڈر میں شامل کریں</button>
+                    </div>
+                </div>
+
+                <!-- تقریب 2 -->
+                <div class="event-item reveal delay-2">
+                    <div class="event-date-box">
+                        <div class="event-day">25</div>
+                        <div class="event-month">مارچ</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>🔬 سائنس فیئر 2025</h3>
+                        <div class="event-details">
+                            <span>🕐 صبح 9:00 — دوپہر 2:00</span>
+                            <span>📍 اسکول ہال</span>
+                        </div>
+                    </div>
+                    <div class="event-action">
+                        <button class="btn-add-calendar">📅 کیلنڈر میں شامل کریں</button>
+                    </div>
+                </div>
+
+                <!-- تقریب 3 -->
+                <div class="event-item reveal delay-3">
+                    <div class="event-date-box">
+                        <div class="event-day">01</div>
+                        <div class="event-month">اپریل</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>👨‍👩‍👧 والدین اساتذہ ملاقات (PTA)</h3>
+                        <div class="event-details">
+                            <span>🕐 دوپہر 12:00 — 3:00</span>
+                            <span>📍 آڈیٹوریم</span>
+                        </div>
+                    </div>
+                    <div class="event-action">
+                        <button class="btn-add-calendar">📅 کیلنڈر میں شامل کریں</button>
+                    </div>
+                </div>
+
+                <!-- تقریب 4 -->
+                <div class="event-item reveal delay-4">
+                    <div class="event-date-box">
+                        <div class="event-day">10</div>
+                        <div class="event-month">اپریل</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>🏏 سالانہ کھیلوں کا دن</h3>
+                        <div class="event-details">
+                            <span>🕐 صبح 8:00 — شام 4:00</span>
+                            <span>📍 کھیل کا میدان</span>
+                        </div>
+                    </div>
+                    <div class="event-action">
+                        <button class="btn-add-calendar">📅 کیلنڈر میں شامل کریں</button>
+                    </div>
+                </div>
+
+                <!-- تقریب 5 -->
+                <div class="event-item reveal delay-5">
+                    <div class="event-date-box">
+                        <div class="event-day">20</div>
+                        <div class="event-month">اپریل</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>🏆 سالانہ تقریب تقسیم انعامات</h3>
+                        <div class="event-details">
+                            <span>🕐 شام 5:00 بجے</span>
+                            <span>📍 اسکول آڈیٹوریم</span>
+                        </div>
+                    </div>
+                    <div class="event-action">
+                        <button class="btn-add-calendar">📅 کیلنڈر میں شامل کریں</button>
+                    </div>
+                </div>
+
+                <!-- تقریب 6 -->
+                <div class="event-item reveal delay-6">
+                    <div class="event-date-box">
+                        <div class="event-day">01</div>
+                        <div class="event-month">مئی</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>🎨 سمر کیمپ 2025 کا آغاز</h3>
+                        <div class="event-details">
+                            <span>🕐 صبح 9:00 — دوپہر 1:00</span>
+                            <span>📍 اسکول کیمپس</span>
+                        </div>
+                    </div>
+                    <div class="event-action">
+                        <button class="btn-add-calendar">📅 کیلنڈر میں شامل کریں</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- کیلنڈر ویو -->
+            <div class="calendar-section reveal">
+                <div class="calendar-header">
+                    <h3 class="calendar-month-title">مارچ 2025</h3>
+                    <div class="calendar-nav">
+                        <button id="prevMonth">→</button>
+                        <button id="nextMonth">←</button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Day Headers -->
+                    <div class="calendar-day-header">اتوار</div>
+                    <div class="calendar-day-header">پیر</div>
+                    <div class="calendar-day-header">منگل</div>
+                    <div class="calendar-day-header">بدھ</div>
+                    <div class="calendar-day-header">جمعرات</div>
+                    <div class="calendar-day-header">جمعہ</div>
+                    <div class="calendar-day-header">ہفتہ</div>
+                    <!-- Week 1 -->
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day">1</div>
+                    <!-- Week 2 -->
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                    <div class="calendar-day has-event">8</div>
+                    <!-- Week 3 -->
+                    <div class="calendar-day">9</div>
+                    <div class="calendar-day has-event">10</div>
+                    <div class="calendar-day">11</div>
+                    <div class="calendar-day has-event">12</div>
+                    <div class="calendar-day">13</div>
+                    <div class="calendar-day">14</div>
+                    <div class="calendar-day today has-event">15</div>
+                    <!-- Week 4 -->
+                    <div class="calendar-day">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day">18</div>
+                    <div class="calendar-day">19</div>
+                    <div class="calendar-day has-event">20</div>
+                    <div class="calendar-day">21</div>
+                    <div class="calendar-day">22</div>
+                    <!-- Week 5 -->
+                    <div class="calendar-day">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day has-event">25</div>
+                    <div class="calendar-day">26</div>
+                    <div class="calendar-day">27</div>
+                    <div class="calendar-day">28</div>
+                    <div class="calendar-day">29</div>
+                    <!-- Week 6 -->
+                    <div class="calendar-day">30</div>
+                    <div class="calendar-day">31</div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day empty"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--           اعداد و شمار                    -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="reveal delay-1">
+                <div class="stat-number" data-target="250">0</div>
+                <div class="stat-label">شائع شدہ خبریں</div>
+            </div>
+            <div class="reveal delay-2">
+                <div class="stat-number" data-target="85">0</div>
+                <div class="stat-label">سالانہ تقریبات</div>
+            </div>
+            <div class="reveal delay-3">
+                <div class="stat-number" data-target="40">0</div>
+                <div class="stat-label">نیوز لیٹرز</div>
+            </div>
+            <div class="reveal delay-4">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">پریس ریلیز</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          نیوز لیٹر آرکائیو                 -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header reveal">
+            <div class="section-label">نیوز لیٹر آرکائیو</div>
+            <h2 class="section-title">ماہانہ <span class="gradient-text">نیوز لیٹرز</span></h2>
+            <p class="section-desc">
+                ہمارے ماہانہ نیوز لیٹرز ڈاؤنلوڈ کریں اور اسکول کی سرگرمیوں سے باخبر رہیں
+            </p>
+        </div>
+
+        <div class="newsletter-grid">
+
+            <div class="newsletter-card reveal delay-1">
+                <div class="newsletter-icon">📄</div>
+                <h4>مارچ 2025</h4>
+                <div class="nl-date">شائع: 1 مارچ 2025</div>
+                <a href="#" class="nl-download">⬇ ڈاؤنلوڈ PDF</a>
+            </div>
+
+            <div class="newsletter-card reveal delay-2">
+                <div class="newsletter-icon">📄</div>
+                <h4>فروری 2025</h4>
+                <div class="nl-date">شائع: 1 فروری 2025</div>
+                <a href="#" class="nl-download">⬇ ڈاؤنلوڈ PDF</a>
+            </div>
+
+            <div class="newsletter-card reveal delay-3">
+                <div class="newsletter-icon">📄</div>
+                <h4>جنوری 2025</h4>
+                <div class="nl-date">شائع: 1 جنوری 2025</div>
+                <a href="#" class="nl-download">⬇ ڈاؤنلوڈ PDF</a>
+            </div>
+
+            <div class="newsletter-card reveal delay-4">
+                <div class="newsletter-icon">📄</div>
+                <h4>دسمبر 2024</h4>
+                <div class="nl-date">شائع: 1 دسمبر 2024</div>
+                <a href="#" class="nl-download">⬇ ڈاؤنلوڈ PDF</a>
+            </div>
+
+        </div>
+
+        <div class="load-more-wrap reveal">
+            <a href="#" class="btn-secondary">تمام نیوز لیٹرز دیکھیں ←</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--            پریس ریلیز                     -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="section" style="padding-top: 40px;">
+        <div class="section-header reveal">
+            <div class="section-label">پریس ریلیز</div>
+            <h2 class="section-title">سرکاری <span class="gradient-text">بیانات</span></h2>
+            <p class="section-desc">
+                اسکول کی جانب سے جاری کردہ سرکاری بیانات اور پریس ریلیز
+            </p>
+        </div>
+
+        <div class="press-list">
+
+            <div class="press-item reveal delay-1">
+                <div class="press-item-info">
+                    <span class="press-date">10 مارچ 2025</span>
+                    <h4>قومی سائنس اولمپیاڈ میں طلبہ کی شاندار کارکردگی پر پرنسپل کا بیان</h4>
+                </div>
+                <span class="press-arrow">←</span>
+            </div>
+
+            <div class="press-item reveal delay-2">
+                <div class="press-item-info">
+                    <span class="press-date">01 مارچ 2025</span>
+                    <h4>نئے تعلیمی سیشن 2025-26 کے داخلوں کا باضابطہ اعلان</h4>
+                </div>
+                <span class="press-arrow">←</span>
+            </div>
+
+            <div class="press-item reveal delay-3">
+                <div class="press-item-info">
+                    <span class="press-date">15 فروری 2025</span>
+                    <h4>اسکول کو بہترین تعلیمی ادارے کا ایوارڈ ملنے پر اظہار تشکر</h4>
+                </div>
+                <span class="press-arrow">←</span>
+            </div>
+
+            <div class="press-item reveal delay-4">
+                <div class="press-item-info">
+                    <span class="press-date">01 فروری 2025</span>
+                    <h4>نئی سہولیات — اسمارٹ کلاسز اور لائبریری کی توسیع کا اعلان</h4>
+                </div>
+                <span class="press-arrow">←</span>
+            </div>
+
+            <div class="press-item reveal delay-5">
+                <div class="press-item-info">
+                    <span class="press-date">15 جنوری 2025</span>
+                    <h4>بورڈ امتحانات کی تیاری کے لیے خصوصی کلاسز کا اعلان</h4>
+                </div>
+                <span class="press-arrow">←</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--        نیوز لیٹر سبسکرپشن                 -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="subscribe-section">
+        <div class="section" style="padding: 100px 60px;">
+            <div class="subscribe-box reveal">
+                <div class="section-label" style="justify-content: center;">📧 جڑے رہیں</div>
+                <h2>تازہ ترین خبریں اپنے <span class="gradient-text">ای میل</span> پر حاصل کریں</h2>
+                <p>
+                    ہمارے نیوز لیٹر کو سبسکرائب کریں اور اسکول کی تمام خبریں، تقریبات اور اعلانات سب سے پہلے حاصل کریں۔
+                    ہم ہفتے میں صرف ایک ای میل بھیجتے ہیں۔
+                </p>
+                <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="اپنا ای میل ایڈریس درج کریں..." required>
+                    <button type="submit" class="btn-primary">سبسکرائب ←</button>
+                </form>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 16px;">
+                    🔒 آپ کا ای میل محفوظ ہے — ہم سپیم نہیں بھیجتے
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--              فوٹر                         -->
+    <!-- ═══════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-grid">
+
+            <!-- کالم 1: اسکول تعارف -->
+            <div class="footer-brand">
+                <div class="nav-logo">🏫 SCHOOL NAME</div>
+                <p>
+                    ایک معیاری تعلیمی ادارہ جو علم، کردار اور جدت کے ساتھ آپ کے بچوں کے روشن مستقبل کی بنیاد رکھتا ہے۔
+                    25 سال سے تعلیمی خدمات میں پیش پیش۔
+                </p>
+                <div class="footer-social">
+                    <a href="#">f</a>
+                    <a href="#">▶</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+
+            <!-- کالم 2: فوری لنکس -->
+            <div class="footer-col">
+                <h4>فوری لنکس</h4>
+                <ul>
+                    <li><a href="index.html">ہوم</a></li>
+                    <li><a href="about.html">ہمارے بارے میں</a></li>
+                    <li><a href="admissions.html">داخلے</a></li>
+                    <li><a href="academics.html">تعلیمی پروگرام</a></li>
+                    <li><a href="results.html">نتائج</a></li>
+                    <li><a href="news.html">خبریں</a></li>
+                </ul>
+            </div>
+
+            <!-- کالم 3: مزید لنکس -->
+            <div class="footer-col">
+                <h4>مزید</h4>
+                <ul>
+                    <li><a href="facilities.html">سہولیات</a></li>
+                    <li><a href="faculty.html">اساتذہ</a></li>
+                    <li><a href="#">گیلری</a></li>
+                    <li><a href="#">ڈاؤنلوڈز</a></li>
+                    <li><a href="#">ملازمتیں</a></li>
+                    <li><a href="#">پالیسیاں</a></li>
+                </ul>
+            </div>
+
+            <!-- کالم 4: رابطہ -->
+            <div class="footer-col">
+                <h4>رابطہ کریں</h4>
+                <ul>
+                    <li><a href="#">📍 XYZ روڈ، شہر کا نام</a></li>
+                    <li><a href="tel:0300-0000000">📞 0300-0000000</a></li>
+                    <li><a href="mailto:info@school.edu.pk">✉️ info@school.edu.pk</a></li>
+                    <li><a href="#">🕐 پیر تا ہفتہ: 8am — 2pm</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-text">© 2025 اسکول کا نام۔ جملہ حقوق محفوظ ہیں۔</div>
+            <div class="footer-bottom-links">
+                <a href="#">رازداری پالیسی</a>
+                <a href="#">شرائط و ضوابط</a>
+                <a href="#">سائٹ میپ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--            JavaScript                     -->
+    <!-- ═══════════════════════════════════════ -->
+    <script>
+        // ===== سکرول پروگریس =====
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (scrollTop / docHeight) * 100 + '%';
+        });
+
+        // ===== نیویگیشن سکرول =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ===== Scroll Reveal =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ===== Counter Animation =====
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                el.textContent = Math.floor(eased * target) + (target > 50 ? '+' : '+');
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+        // ===== فلٹر فنکشنالٹی =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Active class toggle
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                newsCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 400);
+                    }
+                });
+            });
+        });
+
+        // ===== نیوز لیٹر سبسکرپشن =====
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const email = input.value;
+
+            // Success animation
+            const btn = e.target.querySelector('button');
+            btn.textContent = '✅ شکریہ!';
+            btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+            input.value = '';
+
+            setTimeout(() => {
+                btn.textContent = 'سبسکرائب ←';
+                btn.style.background = '';
+            }, 3000);
+        }
+
+        // ===== پیجینیشن =====
+        const paginationBtns = document.querySelectorAll('.pagination button');
+        paginationBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                paginationBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // Scroll to top of news grid
+                document.querySelector('.news-grid').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // ===== کیلنڈر میں شامل کریں =====
+        document.querySelectorAll('.btn-add-calendar').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const originalText = btn.textContent;
+                btn.textContent = '✅ شامل ہو گیا!';
+                btn.style.background = 'var(--accent-glow)';
+                btn.style.color = 'var(--accent-light)';
+                btn.style.borderColor = 'var(--accent)';
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    btn.style.borderColor = '';
+                }, 2500);
+            });
+        });
+
+        // ===== موبائل مینیو =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'fixed';
+                navLinks.style.top = '0';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.bottom = '0';
+                navLinks.style.background = 'rgba(5,5,5,0.95)';
+                navLinks.style.justifyContent = 'center';
+                navLinks.style.alignItems = 'center';
+                navLinks.style.zIndex = '999';
+                navLinks.style.gap = '30px';
+                navLinks.style.backdropFilter = 'blur(20px)';
+            } else {
+                navLinks.style.display = '';
+                navLinks.style.flexDirection = '';
+                navLinks.style.position = '';
+                navLinks.style.top = '';
+                navLinks.style.left = '';
+                navLinks.style.right = '';
+                navLinks.style.bottom = '';
+                navLinks.style.background = '';
+                navLinks.style.justifyContent = '';
+                navLinks.style.alignItems = '';
+                navLinks.style.zIndex = '';
+                navLinks.style.gap = '';
+                navLinks.style.backdropFilter = '';
+            }
+        });
+
+        // ===== Smooth hover effects for calendar days with events =====
+        document.querySelectorAll('.calendar-day.has-event').forEach(day => {
+            day.addEventListener('mouseenter', () => {
+                day.style.background = 'var(--accent-glow-strong)';
+                day.style.borderColor = 'var(--accent)';
+                day.style.color = 'var(--accent-light)';
+            });
+            day.addEventListener('mouseleave', () => {
+                if (!day.classList.contains('today')) {
+                    day.style.background = '';
+                    day.style.borderColor = '';
+                    day.style.color = '';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

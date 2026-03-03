@@ -1,0 +1,3243 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="اوریجن آف نالج انسٹیٹیوٹ میں داخلے کھلے ہیں — سیشن 2025-26۔ آن لائن فارم بھریں، فیس جانیں اور داخلے کا طریقہ کار دیکھیں۔">
+    <title>اوریجن آف نالج انسٹیٹیوٹ — داخلے</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- NProgress for Top Loading Bar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'AlQalam Taj Nastaleeq Regular';
+            src: url('Fonts/AlQalam Taj Nastaleeq Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ══════════════════════════════════════════════
+   ماسٹر ڈیزائن سسٹم — بدلنا منع ہے
+   ══════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0d0d0d;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #f5f5f5;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-glow-strong: rgba(99, 102, 241, 0.3);
+            --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #6366f1);
+            --gradient-text: linear-gradient(135deg, #c7d2fe, #a78bfa, #6366f1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px var(--accent-glow);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ══════════ NProgress Custom Styling ══════════ */
+        #nprogress .bar {
+            background: var(--accent-light) !important;
+            height: 3px !important;
+            z-index: 20000 !important;
+        }
+
+        #nprogress .peg {
+            box-shadow: 0 0 10px var(--accent-light), 0 0 5px var(--accent-light) !important;
+        }
+
+        #nprogress .spinner {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', 'AlQalam Taj Nastaleeq Regular', 'Noto Nastaliq Urdu', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            direction: rtl;
+            cursor: none;
+        }
+
+        /* ══════════════════════════════════════════════
+           کسٹم کرسر (Custom Cursor)
+           ══════════════════════════════════════════════ */
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .custom-cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, border-color 0.3s, border-width 0.3s, background-color 0.3s;
+        }
+
+        body.cursor-hover .custom-cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        body.cursor-hover .custom-cursor-outline {
+            width: 65px;
+            height: 65px;
+            border-color: rgba(255, 255, 255, 0.4);
+            border-width: 1px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+        }
+
+        @media (max-width: 1024px) {
+
+            .custom-cursor-dot,
+            .custom-cursor-outline {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        a,
+        button,
+        input,
+        select,
+        textarea,
+        .card,
+        .step,
+        .nav-logo,
+        .nav-center a,
+        .btn-primary,
+        .btn-secondary {
+            cursor: none;
+        }
+
+        /* سکرول پروگریس */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            z-index: 10000;
+            box-shadow: 0 0 10px var(--accent-glow-strong);
+        }
+
+        /* ══════════════════════════════════════════════
+   ٹاپ بار
+   ══════════════════════════════════════════════ */
+        .top-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            direction: ltr;
+        }
+
+        .top-bar-right,
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .top-bar a:hover {
+            color: var(--accent-light);
+        }
+
+        .top-bar .separator {
+            width: 1px;
+            height: 14px;
+            background: var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+   نیویگیشن
+   ══════════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 36px;
+            /* Offset for top-bar */
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+            /* Attach to top when scrolling */
+            padding: 12px 60px;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+            text-decoration: none;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-fast);
+            padding: 8px 0;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-center a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-center a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-center a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-search-btn {
+            background: none;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            font-size: 1rem;
+        }
+
+        .nav-search-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-login-btn {
+            padding: 8px 20px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .nav-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(5, 5, 5, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-light);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ══════════════════════════════════════════════
+   بٹنز
+   ══════════════════════════════════════════════ */
+        .btn-primary {
+            padding: 16px 36px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow), var(--shadow-md);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-secondary {
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-glass);
+            transform: translateY(-3px);
+        }
+
+        /* ══════════════════════════════════════════════
+   پیج ہیرو
+   ══════════════════════════════════════════════ */
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero .hero-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .page-hero .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent);
+            top: 10%;
+            right: 20%;
+        }
+
+        .page-hero .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: #8b5cf6;
+            bottom: 15%;
+            left: 15%;
+            animation-delay: -5s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -40px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(40px, 10px) scale(1.05);
+            }
+        }
+
+        .page-hero .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .page-hero .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.2s forwards;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-light);
+        }
+
+        .breadcrumb .sep {
+            color: var(--text-muted);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s 0.4s forwards;
+        }
+
+        .page-hero h1 .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero>p {
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.6s forwards;
+        }
+
+        .page-hero .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.8s forwards;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ══════════════════════════════════════════════
+   عام سیکشنز
+   ══════════════════════════════════════════════ */
+        .section {
+            padding: 120px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', 'Inter', serif;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.9;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        .section-header.center .section-desc {
+            margin: 0 auto;
+        }
+
+        .section-header.center .section-label {
+            justify-content: center;
+        }
+
+        .section-bg {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════════
+   اعلان بینر (ایڈمیشن اوپن)
+   ══════════════════════════════════════════════ */
+        .admission-banner {
+            margin-top: 126px;
+            background: var(--gradient-1);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .admission-banner .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.5);
+            }
+        }
+
+        .admission-banner a {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .admission-banner a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ══════════════════════════════════════════════
+   داخلے کے مراحل (Steps)
+   ══════════════════════════════════════════════ */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        /* مراحل کے درمیان لائن */
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 52px;
+            left: 80px;
+            right: 80px;
+            height: 2px;
+            background: var(--border-subtle);
+            z-index: 0;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover .step-number {
+            transform: scale(1.15);
+            box-shadow: 0 0 30px var(--accent-glow-strong);
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ══════════════════════════════════════════════
+   اہلیت ٹیبل
+   ══════════════════════════════════════════════ */
+        .eligibility-table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .eligibility-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        .eligibility-table thead {
+            background: var(--accent-glow);
+        }
+
+        .eligibility-table th {
+            padding: 16px 20px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .eligibility-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .eligibility-table tbody tr {
+            transition: var(--transition-fast);
+            background: var(--bg-card);
+        }
+
+        .eligibility-table tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .eligibility-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ══════════════════════════════════════════════
+   دستاویزات
+   ══════════════════════════════════════════════ */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-fast);
+        }
+
+        .doc-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateX(-4px);
+        }
+
+        .doc-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .doc-item:hover .doc-icon {
+            background: var(--accent-glow-strong);
+        }
+
+        .doc-item span {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* ══════════════════════════════════════════════
+   فیس ڈھانچہ
+   ══════════════════════════════════════════════ */
+        .fee-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .fee-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fee-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .fee-card.featured::before {
+            content: 'مقبول ترین';
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-1);
+            color: white;
+            padding: 4px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .fee-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fee-card .fee-level {
+            font-size: 0.82rem;
+            color: var(--accent-light);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            margin-top: 10px;
+        }
+
+        .fee-card .fee-classes {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .fee-card .fee-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .fee-card .fee-period {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .fee-features {
+            list-style: none;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .fee-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .fee-features li .check {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .fee-features li .cross {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .fee-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* ══════════════════════════════════════════════
+   وظائف / اسکالرشپ
+   ══════════════════════════════════════════════ */
+        .scholarship-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .scholarship-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scholarship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .scholarship-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .scholarship-card:hover::before {
+            opacity: 1;
+        }
+
+        .scholarship-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .scholarship-card:hover .scholarship-icon {
+            background: var(--accent-glow-strong);
+            transform: scale(1.1);
+        }
+
+        .scholarship-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .scholarship-card .discount {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .scholarship-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ══════════════════════════════════════════════
+   اہم تاریخیں
+   ══════════════════════════════════════════════ */
+        .dates-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .date-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .date-item:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateX(-8px);
+        }
+
+        .date-item.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .date-item.active .date-box {
+            background: var(--gradient-1);
+        }
+
+        .date-box {
+            min-width: 65px;
+            text-align: center;
+            padding: 10px;
+            background: var(--accent-glow);
+            border-radius: var(--radius-md);
+        }
+
+        .date-day {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-light);
+            line-height: 1;
+        }
+
+        .date-month {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .date-item.active .date-day,
+        .date-item.active .date-month {
+            color: white;
+        }
+
+        .date-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .date-info p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .date-status {
+            margin-right: auto;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .date-status.open {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .date-status.upcoming {
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            border: 1px solid var(--accent-glow-strong);
+        }
+
+        .date-status.closed {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        /* ══════════════════════════════════════════════
+   آن لائن فارم (ملٹی سٹیپ)
+   ══════════════════════════════════════════════ */
+        .form-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+        }
+
+        /* پروگریس بار */
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .form-progress::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: var(--border-subtle);
+            z-index: 0;
+        }
+
+        .form-progress-fill {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            height: 2px;
+            background: var(--gradient-1);
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-step .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .progress-step.active .step-circle {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .progress-step.completed .step-circle {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: white;
+        }
+
+        .progress-step .step-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .progress-step.active .step-text {
+            color: var(--accent-light);
+        }
+
+        .progress-step.completed .step-text {
+            color: var(--text-secondary);
+        }
+
+        /* فارم فیلڈز */
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-label .required {
+            color: #ef4444;
+            margin-right: 4px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 16px center;
+        }
+
+        .form-select option {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* فائل اپلوڈ */
+        .file-upload {
+            border: 2px dashed var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .file-upload p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .file-upload .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        /* فارم بٹنز */
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 16px;
+        }
+
+        /* ══════════════════════════════════════════════
+   FAQ
+   ══════════════════════════════════════════════ */
+        .faq-list {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .faq-item.active {
+            border-color: var(--border-hover);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            gap: 16px;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .faq-question h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            transition: var(--transition-smooth);
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--gradient-1);
+            color: white;
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        /* ══════════════════════════════════════════════
+   CTA
+   ══════════════════════════════════════════════ */
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 80px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-glow), transparent, var(--accent-glow), transparent);
+            animation: rotateBorder 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes rotateBorder {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cta-box>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ══════════════════════════════════════════════
+   اعداد و شمار
+   ══════════════════════════════════════════════ */
+        .stats-section {
+            padding: 100px 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section .stats-bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ══════════════════════════════════════════════
+   فوٹر
+   ══════════════════════════════════════════════ */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 60px 40px;
+            background: var(--bg-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-about .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            font-family: 'AlQalam Taj Nastaleeq Regular', serif;
+        }
+
+        .footer-about p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            background: var(--accent-glow);
+        }
+
+        .footer-column h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-column ul a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-column ul a:hover {
+            color: var(--text-primary);
+            padding-right: 6px;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ══════════════════════════════════════════════
+           گلوئنگ گلوبل بٹنز (Sticky Apply & Back to Top)
+           ══════════════════════════════════════════════ */
+        .sticky-apply-btn {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) translateX(calc(100% - 40px));
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px 12px 16px;
+            border-radius: 30px 0 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: -5px 0 20px rgba(99, 102, 241, 0.4);
+            z-index: 999;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+        }
+
+        .sticky-apply-btn:hover {
+            transform: translateY(-50%) translateX(0);
+            box-shadow: -8px 0 30px rgba(99, 102, 241, 0.6);
+            padding-right: 30px;
+        }
+
+        .sticky-apply-icon {
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* ══════════════════════════════════════════════
+   Scroll Reveal
+   ══════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(var(--reveal-dist, 40px));
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* ══════════════════════════════════════════════
+   ریسپانسو
+   ══════════════════════════════════════════════ */
+        @media(max-width:1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .fee-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .scholarship-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .top-bar {
+                display: none;
+            .navbar {
+                top: 0;
+            }
+
+            .admission-banner {
+                margin-top: 80px;
+            }
+
+            .navbar {
+                top: 0;
+            }
+
+            }
+
+            .navbar {
+                padding: 16px 24px;
+            }
+
+            .navbar.scrolled {
+                padding: 10px 24px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .nav-actions .nav-search-btn {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: 80px 24px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-section {
+                padding: 80px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .form-progress .step-text {
+                display: none;
+            }
+
+            .cta-box {
+                padding: 50px 24px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer {
+                padding: 60px 24px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .admission-banner {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+
+            .date-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .date-status {
+                margin: 8px auto 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- کسٹم کرسر ایلیمنٹس -->
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+    <div class="custom-cursor-outline" id="cursorOutline"></div>
+
+    <!-- سکرول پروگریس -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- موبائل مینیو -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="menuClose">✕</button>
+        <a href="index.html">🏠 ہوم</a>
+        <a href="about.html">📖 ہمارے بارے میں</a>
+        <a href="admissions.html">📝 داخلے</a>
+        <a href="academics.html">🎓 تعلیمی پروگرام</a>
+        <a href="faculty.html">👨‍🏫 اساتذہ</a>
+        <a href="facilities.html">🏊 سہولیات</a>
+        <a href="gallery.html">🖼️ گیلری</a>
+        <a href="news.html">📰 خبریں</a>
+        <a href="results.html">🏆 نتائج</a>
+        <a href="contact.html">📞 رابطہ</a>
+        <a href="login.html" style="color:var(--accent-light);">🔐 لاگ ان</a>
+    </div>
+
+    <!-- ٹاپ بار -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <a href="tel:+923001234567">📞 0300-1234567</a>
+            <span class="separator"></span>
+            <a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a>
+            <span class="separator"></span>
+            <span>🕐 Mon-Sat: 8:00 AM - 2:00 PM</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">Facebook</a><a href="#">YouTube</a><a href="#">WhatsApp</a>
+            <span class="separator"></span>
+            <a href="#">English</a> | <a href="#" style="color:var(--accent-light);">اردو</a>
+        </div>
+    </div>
+
+    <!-- نیویگیشن -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">اوریجن آف نالج انسٹیٹیوٹ</div>
+        <ul class="nav-center">
+            <li><a href="index.html">ہوم</a></li>
+            <li><a href="about.html">ہمارے بارے میں</a></li>
+            <li><a href="admissions.html" class="active">داخلے</a></li>
+            <li><a href="academics.html">تعلیمی پروگرام</a></li>
+            <li><a href="faculty.html">اساتذہ</a></li>
+            <li><a href="facilities.html">سہولیات</a></li>
+            <li><a href="gallery.html">گیلری</a></li>
+            <li><a href="news.html">خبریں</a></li>
+            <li><a href="results.html">نتائج</a></li>
+            <li><a href="contact.html">رابطہ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-search-btn">🔍</button>
+            <a href="login.html" class="nav-login-btn">🔐 لاگ ان</a>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- اعلان بینر -->
+    <div class="admission-banner">
+        <span class="pulse-dot"></span>
+        داخلے کھلے ہیں — سیشن 2025-26 — محدود نشستیں دستیاب ہیں!
+        <a href="#apply-form">ابھی درخواست دیں</a>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     🦸 پیج ہیرو
+     ══════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="hero-bg-orb orb-1"></div>
+        <div class="hero-bg-orb orb-2"></div>
+        <div class="hero-grid"></div>
+
+        <div class="breadcrumb">
+            <a href="index.html">ہوم</a>
+            <span class="sep">›</span>
+            <span>داخلے</span>
+        </div>
+
+        <h1>
+            <span class="gradient-text">داخلے</span> کھلے ہیں<br>
+            سیشن 2025-26
+        </h1>
+
+        <p>اپنے بچے کو بہترین تعلیم و تربیت دینے کے لیے ابھی اوریجن آف نالج انسٹیٹیوٹ میں داخلہ فارم جمع کرائیں</p>
+
+        <div class="hero-buttons">
+            <a href="#apply-form" class="btn-primary">آن لائن فارم بھریں ←</a>
+            <a href="#fee-section" class="btn-secondary">فیس جانیں ←</a>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📋 سیکشن 1: داخلے کے مراحل
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">طریقہ کار</div>
+            <h2 class="section-title">داخلے کے مراحل</h2>
+            <p class="section-desc">چار آسان مراحل میں اپنے بچے کا داخلہ مکمل کریں</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card reveal delay-1">
+                <div class="step-number">1</div>
+                <h3>آن لائن فارم</h3>
+                <p>ویب سائٹ پر داخلہ فارم بھریں یا اوریجن آف نالج انسٹیٹیوٹ اسکول دفتر سے فارم حاصل کریں اور تمام
+                    معلومات درست طریقے سے پُر کریں۔
+                </p>
+            </div>
+            <div class="step-card reveal delay-2">
+                <div class="step-number">2</div>
+                <h3>دستاویزات جمع</h3>
+                <p>تمام ضروری دستاویزات (تصاویر، سرٹیفکیٹ، شناختی کارڈ) کی کاپیاں فارم کے ساتھ جمع کرائیں۔</p>
+            </div>
+            <div class="step-card reveal delay-3">
+                <div class="step-number">3</div>
+                <h3>ٹیسٹ / انٹرویو</h3>
+                <p>مقررہ تاریخ پر داخلہ ٹیسٹ دیں۔ پری اسکول کے لیے مختصر انٹرویو اور دیگر جماعتوں کے لیے تحریری ٹیسٹ
+                    ہوگا۔</p>
+            </div>
+            <div class="step-card reveal delay-4">
+                <div class="step-number">4</div>
+                <h3>فیس جمع کرائیں</h3>
+                <p>ٹیسٹ/انٹرویو میں کامیابی کے بعد داخلہ فیس جمع کرائیں اور یونیفارم اور کتابیں حاصل کریں۔</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📊 سیکشن 2: اہلیت کا چارٹ
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header reveal">
+                <div class="section-label">اہلیت</div>
+                <h2 class="section-title">عمر اور جماعت کے لحاظ سے اہلیت</h2>
+                <p class="section-desc">داخلے کے لیے درج ذیل عمر اور جماعت کے معیارات پر پورا اترنا ضروری ہے</p>
+            </div>
+
+            <div class="eligibility-table-wrapper reveal">
+                <table class="eligibility-table">
+                    <thead>
+                        <tr>
+                            <th>جماعت</th>
+                            <th>کم از کم عمر</th>
+                            <th>زیادہ سے زیادہ عمر</th>
+                            <th>داخلہ ٹیسٹ</th>
+                            <th>نشستیں</th>
+                            <th>حیثیت</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>پلے گروپ</strong></td>
+                            <td>3 سال</td>
+                            <td>3.5 سال</td>
+                            <td>انٹرویو</td>
+                            <td>30</td>
+                            <td><span class="date-status open" style="display:inline-block;">کھلے ہیں</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>نرسری</strong></td>
+                            <td>3.5 سال</td>
+                            <td>4.5 سال</td>
+                            <td>انٹرویو</td>
+                            <td>35</td>
+                            <td><span class="date-status open" style="display:inline-block;">کھلے ہیں</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>KG</strong></td>
+                            <td>4.5 سال</td>
+                            <td>5.5 سال</td>
+                            <td>انٹرویو</td>
+                            <td>35</td>
+                            <td><span class="date-status open" style="display:inline-block;">کھلے ہیں</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>جماعت 1</strong></td>
+                            <td>5.5 سال</td>
+                            <td>6.5 سال</td>
+                            <td>تحریری + زبانی</td>
+                            <td>40</td>
+                            <td><span class="date-status open" style="display:inline-block;">کھلے ہیں</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>جماعت 2 تا 5</strong></td>
+                            <td>6.5 سال</td>
+                            <td>11 سال</td>
+                            <td>تحریری ٹیسٹ</td>
+                            <td>محدود</td>
+                            <td><span class="date-status upcoming" style="display:inline-block;">جلد</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>جماعت 6 تا 8</strong></td>
+                            <td>11 سال</td>
+                            <td>14 سال</td>
+                            <td>تحریری ٹیسٹ</td>
+                            <td>محدود</td>
+                            <td><span class="date-status upcoming" style="display:inline-block;">جلد</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>جماعت 9</strong></td>
+                            <td>14 سال</td>
+                            <td>16 سال</td>
+                            <td>تحریری ٹیسٹ + انٹرویو</td>
+                            <td>محدود</td>
+                            <td><span class="date-status upcoming" style="display:inline-block;">جلد</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📄 سیکشن 3: ضروری دستاویزات
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header reveal">
+            <div class="section-label">دستاویزات</div>
+            <h2 class="section-title">ضروری دستاویزات</h2>
+            <p class="section-desc">داخلے کے وقت درج ذیل دستاویزات کی اصل اور فوٹو کاپیاں لازمی ہیں</p>
+        </div>
+
+        <div class="docs-grid">
+            <div class="doc-item reveal delay-1">
+                <div class="doc-icon">📷</div>
+                <span>بچے کی 4 پاسپورٹ سائز تصاویر</span>
+            </div>
+            <div class="doc-item reveal delay-2">
+                <div class="doc-icon">📋</div>
+                <span>فارم-ب / بچے کا شناختی کارڈ</span>
+            </div>
+            <div class="doc-item reveal delay-3">
+                <div class="doc-icon">🆔</div>
+                <span>والد / والدہ کے شناختی کارڈ کی کاپی</span>
+            </div>
+            <div class="doc-item reveal delay-4">
+                <div class="doc-icon">📜</div>
+                <span>پیدائش کا سرٹیفکیٹ (Birth Certificate)</span>
+            </div>
+            <div class="doc-item reveal delay-1">
+                <div class="doc-icon">🎓</div>
+                <span>پچھلی جماعت کا رزلٹ کارڈ / سرٹیفکیٹ</span>
+            </div>
+            <div class="doc-item reveal delay-2">
+                <div class="doc-icon">📤</div>
+                <span>اسکول لیونگ / ٹرانسفر سرٹیفکیٹ</span>
+            </div>
+            <div class="doc-item reveal delay-3">
+                <div class="doc-icon">🏥</div>
+                <span>طبی / ویکسینیشن سرٹیفکیٹ</span>
+            </div>
+            <div class="doc-item reveal delay-4">
+                <div class="doc-icon">📍</div>
+                <span>رہائش کا ثبوت (بجلی / گیس بل)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     💰 سیکشن 4: فیس کا ڈھانچہ
+     ══════════════════════════════════════════ -->
+    <section class="section" id="fee-section">
+        <div class="section-header center reveal">
+            <div class="section-label">فیس</div>
+            <h2 class="section-title">فیس کا ڈھانچہ</h2>
+            <p class="section-desc">شفاف اور سستی فیس — معیاری تعلیم ہر کسی کی پہنچ میں</p>
+        </div>
+
+        <div class="fee-cards">
+            <!-- پری اسکول -->
+            <div class="fee-card reveal delay-1">
+                <div class="fee-level">پری اسکول</div>
+                <div class="fee-classes">پلے گروپ — KG</div>
+                <div class="fee-amount">5,000</div>
+                <div class="fee-period">روپے / ماہانہ</div>
+                <ul class="fee-features">
+                    <li><span class="check">✓</span> داخلہ فیس: 15,000</li>
+                    <li><span class="check">✓</span> سالانہ فنڈ: 8,000</li>
+                    <li><span class="check">✓</span> کتابیں شامل</li>
+                    <li><span class="check">✓</span> یونیفارم 2 جوڑے</li>
+                    <li><span class="check">✓</span> سٹیشنری کٹ</li>
+                    <li><span class="cross">✗</span> ٹرانسپورٹ الگ</li>
+                </ul>
+                <a href="#apply-form" class="btn-secondary"
+                    style="width:100%;justify-content:center;padding:12px;">داخلے کے لیے رابطہ</a>
+            </div>
+
+            <!-- پرائمری / مڈل -->
+            <div class="fee-card featured reveal delay-2">
+                <div class="fee-level">پرائمری / مڈل</div>
+                <div class="fee-classes">جماعت 1 — 8</div>
+                <div class="fee-amount">7,500</div>
+                <div class="fee-period">روپے / ماہانہ</div>
+                <ul class="fee-features">
+                    <li><span class="check">✓</span> داخلہ فیس: 20,000</li>
+                    <li><span class="check">✓</span> سالانہ فنڈ: 10,000</li>
+                    <li><span class="check">✓</span> کتابیں شامل</li>
+                    <li><span class="check">✓</span> لیب فیس شامل</li>
+                    <li><span class="check">✓</span> ڈیجیٹل لرننگ</li>
+                    <li><span class="check">✓</span> ہم نصابی سرگرمیاں</li>
+                </ul>
+                <a href="#apply-form" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">ابھی
+                    داخلہ لیں ←</a>
+            </div>
+
+            <!-- سیکنڈری -->
+            <div class="fee-card reveal delay-3">
+                <div class="fee-level">سیکنڈری</div>
+                <div class="fee-classes">جماعت 9 — 10 (میٹرک)</div>
+                <div class="fee-amount">10,000</div>
+                <div class="fee-period">روپے / ماہانہ</div>
+                <ul class="fee-features">
+                    <li><span class="check">✓</span> داخلہ فیس: 25,000</li>
+                    <li><span class="check">✓</span> سالانہ فنڈ: 12,000</li>
+                    <li><span class="check">✓</span> کتابیں شامل</li>
+                    <li><span class="check">✓</span> لیب + پریکٹیکل</li>
+                    <li><span class="check">✓</span> بورڈ فیس شامل</li>
+                    <li><span class="check">✓</span> کیریئر کاؤنسلنگ</li>
+                </ul>
+                <a href="#apply-form" class="btn-secondary"
+                    style="width:100%;justify-content:center;padding:12px;">داخلے کے لیے رابطہ</a>
+            </div>
+        </div>
+
+        <div class="fee-note reveal">
+            💡 <strong>نوٹ:</strong> حقیقی بھائی بہن کے لیے 10% رعایت۔ فیس سہ ماہی یا سالانہ جمع کرانے پر مزید 5%
+            رعایت۔
+            ٹرانسپورٹ فیس روٹ کے مطابق 3,000 سے 5,000 روپے ماہانہ ہے۔
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🎓 سیکشن 5: وظائف / اسکالرشپ
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header center reveal">
+                <div class="section-label">وظائف</div>
+                <h2 class="section-title">اسکالرشپ پروگرام</h2>
+                <p class="section-desc">مستحق اور ذہین طلبہ کے لیے خصوصی مالی معاونت</p>
+            </div>
+
+            <div class="scholarship-grid">
+                <div class="scholarship-card reveal delay-1">
+                    <div class="scholarship-icon">🏆</div>
+                    <h3>میرٹ اسکالرشپ</h3>
+                    <div class="discount">50% تک رعایت</div>
+                    <p>بورڈ امتحانات یا سالانہ نتائج میں 90% سے زائد نمبرات حاصل کرنے والے طلبہ کے لیے۔ ہر سال نتائج
+                        کی
+                        بنیاد پر تجدید ہوتی ہے۔</p>
+                </div>
+                <div class="scholarship-card reveal delay-2">
+                    <div class="scholarship-icon">🤲</div>
+                    <h3>ضرورت مند اسکالرشپ</h3>
+                    <div class="discount">100% تک رعایت</div>
+                    <p>مالی مشکلات کا شکار خاندانوں کے بچوں کے لیے۔ آمدنی کے ثبوت اور انٹرویو کی بنیاد پر فیصلہ ہوتا
+                        ہے۔
+                    </p>
+                </div>
+                <div class="scholarship-card reveal delay-3">
+                    <div class="scholarship-icon">📖</div>
+                    <h3>حافظ قرآن اسکالرشپ</h3>
+                    <div class="discount">30% رعایت</div>
+                    <p>حفظ قرآن مکمل کرنے والے طلبہ کے لیے خصوصی رعایت۔ تصدیق کے بعد فوری طور پر لاگو ہوتی ہے۔</p>
+                </div>
+                <div class="scholarship-card reveal delay-4">
+                    <div class="scholarship-icon">👨‍👩‍👧‍👦</div>
+                    <h3>بھائی بہن رعایت</h3>
+                    <div class="discount">10-20% رعایت</div>
+                    <p>ایک ہی خاندان سے 2 یا زیادہ بچوں کے داخلے پر خصوصی رعایت۔ تیسرے بچے پر 20% تک رعایت دستیاب۔
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📅 سیکشن 6: اہم تاریخیں
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header center reveal">
+            <div class="section-label">شیڈول</div>
+            <h2 class="section-title">اہم تاریخیں</h2>
+            <p class="section-desc">داخلے سے متعلق تمام اہم تاریخیں اور ڈیڈ لائنز</p>
+        </div>
+
+        <div class="dates-timeline">
+            <div class="date-item active reveal delay-1">
+                <div class="date-box">
+                    <div class="date-day">1</div>
+                    <div class="date-month">جنوری</div>
+                </div>
+                <div class="date-info">
+                    <h4>فارم کی فروخت / آن لائن اندراج شروع</h4>
+                    <p>داخلہ فارم دفتر اور ویب سائٹ سے حاصل کریں</p>
+                </div>
+                <div class="date-status open">جاری ہے</div>
+            </div>
+
+            <div class="date-item reveal delay-2">
+                <div class="date-box">
+                    <div class="date-day">28</div>
+                    <div class="date-month">فروری</div>
+                </div>
+                <div class="date-info">
+                    <h4>فارم جمع کرانے کی آخری تاریخ</h4>
+                    <p>تمام دستاویزات کے ساتھ فارم جمع کرائیں</p>
+                </div>
+                <div class="date-status upcoming">آنے والا</div>
+            </div>
+
+            <div class="date-item reveal delay-3">
+                <div class="date-box">
+                    <div class="date-day">10</div>
+                    <div class="date-month">مارچ</div>
+                </div>
+                <div class="date-info">
+                    <h4>داخلہ ٹیسٹ (پری اسکول — انٹرویو)</h4>
+                    <p>پلے گروپ، نرسری اور KG کے لیے انٹرویو</p>
+                </div>
+                <div class="date-status upcoming">آنے والا</div>
+            </div>
+
+            <div class="date-item reveal delay-4">
+                <div class="date-box">
+                    <div class="date-day">15</div>
+                    <div class="date-month">مارچ</div>
+                </div>
+                <div class="date-info">
+                    <h4>داخلہ ٹیسٹ (جماعت 1 تا 10)</h4>
+                    <p>تحریری ٹیسٹ — اردو، انگریزی، ریاضی</p>
+                </div>
+                <div class="date-status upcoming">آنے والا</div>
+            </div>
+
+            <div class="date-item reveal delay-1">
+                <div class="date-box">
+                    <div class="date-day">20</div>
+                    <div class="date-month">مارچ</div>
+                </div>
+                <div class="date-info">
+                    <h4>نتائج کا اعلان</h4>
+                    <p>ٹیسٹ کے نتائج ویب سائٹ اور SMS کے ذریعے</p>
+                </div>
+                <div class="date-status upcoming">آنے والا</div>
+            </div>
+
+            <div class="date-item reveal delay-2">
+                <div class="date-box">
+                    <div class="date-day">31</div>
+                    <div class="date-month">مارچ</div>
+                </div>
+                <div class="date-info">
+                    <h4>فیس جمع کرانے کی آخری تاریخ</h4>
+                    <p>تاریخ گزرنے کے بعد نشست کسی اور کو دی جا سکتی ہے</p>
+                </div>
+                <div class="date-status upcoming">آنے والا</div>
+            </div>
+
+            <div class="date-item reveal delay-3">
+                <div class="date-box">
+                    <div class="date-day">1</div>
+                    <div class="date-month">اپریل</div>
+                </div>
+                <div class="date-info">
+                    <h4>نئے تعلیمی سال کا آغاز</h4>
+                    <p>یونیفارم میں تمام طلبہ کی حاضری لازمی</p>
+                </div>
+                <div class="date-status upcoming">آنے والا</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نوٹیفکیشن ٹکر -->
+    <div class="ticker-bar">
+        <div class="ticker-content">
+            📢 &nbsp;&nbsp; داخلے کھلے ہیں — سیشن 2025-26 &nbsp;&nbsp;|&nbsp;&nbsp; 📅 سالانہ امتحانات 15 مارچ سے
+            شروع
+            &nbsp;&nbsp;|&nbsp;&nbsp; 🏆 بورڈ امتحانات میں 98% نتائج &nbsp;&nbsp;|&nbsp;&nbsp; 📞 مزید معلومات کے
+            لیے:
+            0300-1234567 &nbsp;&nbsp;|&nbsp;&nbsp; 📢 &nbsp;&nbsp; داخلے کھلے ہیں — سیشن 2025-26
+            &nbsp;&nbsp;|&nbsp;&nbsp; 📅 سالانہ امتحانات 15 مارچ سے شروع &nbsp;&nbsp;|&nbsp;&nbsp; 🏆 بورڈ امتحانات
+            میں
+            98% نتائج &nbsp;&nbsp;|&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <!-- سٹیکی اپلائی بٹن -->
+    <a href="admissions.html" class="sticky-apply-btn">
+        <span class="sticky-apply-icon">📝</span>
+        ابھی داخلہ لیں
+    </a>
+
+    <!-- بیک ٹو ٹاپ بٹن -->
+    <div class="back-to-top" id="backToTop" title="اوپر جائیں">↑</div>
+
+    <!-- ══════════════════════════════════════════
+     📊 اعداد و شمار
+     ══════════════════════════════════════════ -->
+    <section class="stats-section">
+        <div class="stats-bg-glow"></div>
+        <div class="stats-grid">
+            <div class="reveal delay-1">
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-label">سالانہ نئے داخلے</div>
+            </div>
+            <div class="reveal delay-2">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">فیصد والدین مطمئن</div>
+            </div>
+            <div class="reveal delay-3">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">اسکالرشپ طلبہ</div>
+            </div>
+            <div class="reveal delay-4">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">بسوں کے روٹس</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📝 سیکشن 7: آن لائن داخلہ فارم
+     ══════════════════════════════════════════ -->
+    <section class="section" id="apply-form">
+        <div class="section-header center reveal">
+            <div class="section-label">آن لائن فارم</div>
+            <h2 class="section-title">داخلہ درخواست فارم</h2>
+            <p class="section-desc">نیچے دیا گیا فارم مکمل طور پر بھریں — تمام فیلڈز لازمی ہیں</p>
+        </div>
+
+        <div class="form-container reveal">
+            <!-- پروگریس -->
+            <div class="form-progress">
+                <div class="form-progress-fill" id="progressFill" style="width:calc(100% - 80px);"></div>
+                <div class="progress-step active" id="pStep1">
+                    <div class="step-circle">1</div>
+                    <div class="step-text">طالب علم</div>
+                </div>
+                <div class="progress-step" id="pStep2">
+                    <div class="step-circle">2</div>
+                    <div class="step-text">والدین</div>
+                </div>
+                <div class="progress-step" id="pStep3">
+                    <div class="step-circle">3</div>
+                    <div class="step-text">تعلیمی</div>
+                </div>
+                <div class="progress-step" id="pStep4">
+                    <div class="step-circle">4</div>
+                    <div class="step-text">دستاویزات</div>
+                </div>
+            </div>
+
+            <!-- مرحلہ 1: طالب علم کی معلومات -->
+            <div class="form-step active" id="step1">
+                <h3 style="font-size:1.2rem;margin-bottom:24px;font-weight:700;">👤 طالب علم کی معلومات</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>طالب علم کا نام</label>
+                        <input type="text" class="form-input" placeholder="مکمل نام لکھیں">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>تاریخ پیدائش</label>
+                        <input type="date" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>جنس</label>
+                        <select class="form-select">
+                            <option value="">منتخب کریں</option>
+                            <option>لڑکا</option>
+                            <option>لڑکی</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>داخلے کے لیے جماعت</label>
+                        <select class="form-select">
+                            <option value="">جماعت منتخب کریں</option>
+                            <option>پلے گروپ</option>
+                            <option>نرسری</option>
+                            <option>KG</option>
+                            <option>جماعت 1</option>
+                            <option>جماعت 2</option>
+                            <option>جماعت 3</option>
+                            <option>جماعت 4</option>
+                            <option>جماعت 5</option>
+                            <option>جماعت 6</option>
+                            <option>جماعت 7</option>
+                            <option>جماعت 8</option>
+                            <option>جماعت 9 (سائنس)</option>
+                            <option>جماعت 9 (آرٹس)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">فارم-ب نمبر</label>
+                        <input type="text" class="form-input" placeholder="XXXXX-XXXXXXX-X">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">خون کا گروپ</label>
+                        <select class="form-select">
+                            <option value="">منتخب کریں</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">طبی مسائل (اگر ہوں)</label>
+                    <textarea class="form-textarea form-input" placeholder="کوئی خاص طبی مسئلہ یا الرجی لکھیں (اختیاری)"
+                        rows="3"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <span></span>
+                    <button class="btn-primary" onclick="nextStep(2)">اگلا مرحلہ ←</button>
+                </div>
+            </div>
+
+            <!-- مرحلہ 2: والدین کی معلومات -->
+            <div class="form-step" id="step2">
+                <h3 style="font-size:1.2rem;margin-bottom:24px;font-weight:700;">👨‍👩‍👧 والدین کی معلومات</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>والد کا نام</label>
+                        <input type="text" class="form-input" placeholder="والد کا مکمل نام">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>والد کا شناختی نمبر</label>
+                        <input type="text" class="form-input" placeholder="XXXXX-XXXXXXX-X">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>والد کا پیشہ</label>
+                        <input type="text" class="form-input" placeholder="ملازمت / کاروبار">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>والد کا فون نمبر</label>
+                        <input type="tel" class="form-input" placeholder="03XX-XXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">والدہ کا نام</label>
+                        <input type="text" class="form-input" placeholder="والدہ کا مکمل نام">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">والدہ کا فون نمبر</label>
+                        <input type="tel" class="form-input" placeholder="03XX-XXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><span class="required">*</span>ای میل ایڈریس</label>
+                    <input type="email" class="form-input" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><span class="required">*</span>مکمل گھر کا پتہ</label>
+                    <textarea class="form-textarea form-input" placeholder="مکمل پتہ لکھیں" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ٹرانسپورٹ چاہیے؟</label>
+                    <select class="form-select">
+                        <option value="">منتخب کریں</option>
+                        <option>جی ہاں</option>
+                        <option>نہیں</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button class="btn-secondary" onclick="nextStep(1)">→ پچھلا مرحلہ</button>
+                    <button class="btn-primary" onclick="nextStep(3)">اگلا مرحلہ ←</button>
+                </div>
+            </div>
+
+            <!-- مرحلہ 3: تعلیمی معلومات -->
+            <div class="form-step" id="step3">
+                <h3 style="font-size:1.2rem;margin-bottom:24px;font-weight:700;">🎓 تعلیمی معلومات</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">پچھلے اسکول کا نام</label>
+                        <input type="text" class="form-input" placeholder="اسکول کا نام (اگر پہلے کہیں پڑھا ہو)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">پچھلی جماعت</label>
+                        <select class="form-select">
+                            <option value="">منتخب کریں</option>
+                            <option>نیا داخلہ (پہلی بار)</option>
+                            <option>پلے گروپ</option>
+                            <option>نرسری</option>
+                            <option>KG</option>
+                            <option>جماعت 1</option>
+                            <option>جماعت 2</option>
+                            <option>جماعت 3</option>
+                            <option>جماعت 4</option>
+                            <option>جماعت 5</option>
+                            <option>جماعت 6</option>
+                            <option>جماعت 7</option>
+                            <option>جماعت 8</option>
+                            <option>جماعت 9</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">پچھلی جماعت کے نمبرات (%)</label>
+                        <input type="number" class="form-input" placeholder="مثال: 85">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اسکول چھوڑنے کی وجہ</label>
+                        <select class="form-select">
+                            <option value="">منتخب کریں</option>
+                            <option>منتقلی</option>
+                            <option>بہتر تعلیم</option>
+                            <option>قریبی اسکول</option>
+                            <option>دیگر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">خصوصی صلاحیتیں / ہم نصابی سرگرمیاں</label>
+                    <textarea class="form-textarea form-input" placeholder="کھیل، آرٹ، تلاوت، تقریر وغیرہ (اختیاری)"
+                        rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">اسکالرشپ کے لیے درخواست؟</label>
+                    <select class="form-select">
+                        <option value="">منتخب کریں</option>
+                        <option>جی ہاں — میرٹ اسکالرشپ</option>
+                        <option>جی ہاں — ضرورت مند اسکالرشپ</option>
+                        <option>جی ہاں — حافظ قرآن اسکالرشپ</option>
+                        <option>نہیں</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button class="btn-secondary" onclick="nextStep(2)">→ پچھلا مرحلہ</button>
+                    <button class="btn-primary" onclick="nextStep(4)">اگلا مرحلہ ←</button>
+                </div>
+            </div>
+
+            <!-- مرحلہ 4: دستاویزات اپلوڈ -->
+            <div class="form-step" id="step4">
+                <h3 style="font-size:1.2rem;margin-bottom:24px;font-weight:700;">📎 دستاویزات اپلوڈ کریں</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>بچے کی تصویر</label>
+                        <label class="file-upload">
+                            <div class="upload-icon">📷</div>
+                            <p>تصویر اپلوڈ کریں<br><small style="color:var(--text-muted);">JPG, PNG — زیادہ سے زیادہ
+                                    2MB</small></p>
+                            <input type="file" accept="image/*">
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>فارم-ب / شناختی کارڈ</label>
+                        <label class="file-upload">
+                            <div class="upload-icon">🆔</div>
+                            <p>فارم-ب اپلوڈ کریں<br><small style="color:var(--text-muted);">JPG, PNG, PDF — زیادہ سے
+                                    زیادہ 2MB</small></p>
+                            <input type="file" accept="image/*,.pdf">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">پچھلا رزلٹ کارڈ</label>
+                        <label class="file-upload">
+                            <div class="upload-icon">📋</div>
+                            <p>رزلٹ کارڈ اپلوڈ کریں<br><small style="color:var(--text-muted);">JPG, PNG, PDF — زیادہ
+                                    سے
+                                    زیادہ 2MB</small></p>
+                            <input type="file" accept="image/*,.pdf">
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">پیدائش کا سرٹیفکیٹ</label>
+                        <label class="file-upload">
+                            <div class="upload-icon">📜</div>
+                            <p>سرٹیفکیٹ اپلوڈ کریں<br><small style="color:var(--text-muted);">JPG, PNG, PDF — زیادہ
+                                    سے
+                                    زیادہ 2MB</small></p>
+                            <input type="file" accept="image/*,.pdf">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top:16px;">
+                    <label
+                        style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.9rem;color:var(--text-secondary);">
+                        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--accent);">
+                        میں تصدیق کرتا/کرتی ہوں کہ تمام فراہم کردہ معلومات درست ہیں اور <a href="policies.html"
+                            style="color:var(--accent-light);">شرائط و ضوابط</a> سے متفق ہوں۔
+                    </label>
+                </div>
+
+                <div class="form-buttons">
+                    <button class="btn-secondary" onclick="nextStep(3)">→ پچھلا مرحلہ</button>
+                    <button class="btn-primary" onclick="submitForm()">درخواست جمع کرائیں ✓</button>
+                </div>
+            </div>
+
+            <!-- کامیابی کا پیغام -->
+            <div class="form-step" id="stepSuccess" style="text-align:center;padding:40px 0;">
+                <div style="font-size:4rem;margin-bottom:20px;">✅</div>
+                <h3 style="font-size:1.5rem;margin-bottom:12px;">درخواست کامیابی سے جمع ہو گئی!</h3>
+                <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:24px;">
+                    آپ کی درخواست موصول ہو گئی ہے۔ ہم جلد آپ سے رابطہ کریں گے۔<br>
+                    تصدیقی ای میل آپ کے ای میل ایڈریس پر بھیج دی گئی ہے۔<br>
+                    <strong>درخواست نمبر: #ADM-2025-0847</strong>
+                </p>
+                <a href="index.html" class="btn-secondary">ہوم پیج پر واپس جائیں →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     ❓ سیکشن 8: FAQ
+     ══════════════════════════════════════════ -->
+    <section class="section section-bg" style="max-width:100%;padding:120px 60px;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <div class="section-header center reveal">
+                <div class="section-label">سوالات</div>
+                <h2 class="section-title">اکثر پوچھے جانے والے سوالات</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item reveal delay-1">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>داخلہ فارم کی فیس کتنی ہے؟</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            داخلہ فارم کی فیس 500 روپے ہے جو دفتر سے فارم حاصل کرتے وقت ادا کرنی ہوگی۔ آن لائن فارم
+                            بھرنے کی صورت میں یہ فیس معاف ہے۔ داخلہ فارم کی فیس ناقابل واپسی ہے۔
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-2">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>کیا درمیان سال میں داخلہ ممکن ہے؟</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            جی ہاں، اگر کسی جماعت میں نشست خالی ہو تو درمیان سال میں بھی داخلہ ممکن ہے۔ اس کے لیے
+                            داخلہ
+                            ٹیسٹ دینا ضروری ہے اور پچھلے اسکول سے ٹرانسفر سرٹیفکیٹ لانا لازمی ہے۔
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-3">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>ٹرانسپورٹ سروس کن علاقوں میں دستیاب ہے؟</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            ہماری ٹرانسپورٹ سروس 15 مختلف روٹس پر دستیاب ہے جن میں گلبرگ، ماڈل ٹاؤن، جوہر ٹاؤن،
+                            بحریہ
+                            ٹاؤن، ڈی ایچ اے اور دیگر اہم علاقے شامل ہیں۔ تفصیلات کے لیے دفتر سے رابطہ کریں۔
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-4">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>کیا فیس قسطوں میں ادا کی جا سکتی ہے؟</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            داخلہ فیس ایک ساتھ ادا کرنا ضروری ہے۔ البتہ ماہانہ فیس سہ ماہی یا سالانہ بنیادوں پر بھی
+                            جمع
+                            کرائی جا سکتی ہے جس پر 5% اضافی رعایت ملتی ہے۔ مالی مشکلات کی صورت میں پرنسپل سے ملاقات
+                            کریں۔
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-1">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>داخلہ ٹیسٹ میں کیا آتا ہے؟</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            پری اسکول کے لیے صرف مختصر انٹرویو ہوتا ہے۔ جماعت 1 تا 5 کے لیے اردو، انگریزی اور ریاضی
+                            کا
+                            ٹیسٹ ہوتا ہے۔ جماعت 6 تا 10 کے لیے اردو، انگریزی، ریاضی اور جنرل سائنس شامل ہیں۔ ٹیسٹ کا
+                            دورانیہ 1 سے 2 گھنٹے ہے۔
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-2">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>اسکالرشپ کے لیے کیسے درخواست دیں؟</h4>
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            داخلہ فارم میں اسکالرشپ کا خانہ ٹِک کریں۔ میرٹ اسکالرشپ داخلہ ٹیسٹ میں اعلیٰ نمبرات کی
+                            بنیاد
+                            پر ملتی ہے۔ ضرورت مند اسکالرشپ کے لیے آمدنی کا ثبوت اور خصوصی انٹرویو ہوتا ہے۔ تفصیلات
+                            اسکالرشپ سیکشن میں دیکھیں۔
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     📢 CTA
+     ══════════════════════════════════════════ -->
+    <section class="section">
+        <div class="cta-box reveal">
+            <h2>مزید سوالات ہیں؟</h2>
+            <p>ہماری ٹیم آپ کی مدد کے لیے تیار ہے — ابھی رابطہ کریں</p>
+            <div class="cta-buttons">
+                <a href="tel:+923001234567" class="btn-primary">📞 ابھی کال کریں</a>
+                <a href="https://wa.me/923001234567" class="btn-secondary">💬 واٹس ایپ</a>
+                <a href="contact.html" class="btn-secondary">✉️ رابطہ فارم</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     🦶 فوٹر
+     ══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">اوریجن آف نالج انسٹیٹیوٹ</div>
+                <p>تعلیم، تربیت اور کردار سازی کا مرکز۔ 2000 سے تعلیمی میدان میں خدمات انجام دے رہا ہے۔</p>
+                <div class="footer-social">
+                    <a href="#">f</a><a href="#">▶</a><a href="#">📷</a><a href="#">🐦</a><a href="#">💬</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>فوری لنکس</h4>
+                <ul>
+                    <li><a href="index.html">ہوم</a></li>
+                    <li><a href="about.html">ہمارے بارے میں</a></li>
+                    <li><a href="admissions.html">داخلے</a></li>
+                    <li><a href="academics.html">تعلیمی پروگرام</a></li>
+                    <li><a href="results.html">نتائج</a></li>
+                    <li><a href="careers.html">ملازمتیں</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>مزید</h4>
+                <ul>
+                    <li><a href="facilities.html">سہولیات</a></li>
+                    <li><a href="gallery.html">گیلری</a></li>
+                    <li><a href="downloads.html">ڈاؤنلوڈز</a></li>
+                    <li><a href="policies.html">پالیسیاں</a></li>
+                    <li><a href="alumni.html">سابق طلبہ</a></li>
+                    <li><a href="contact.html">رابطہ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>رابطہ معلومات</h4>
+                <ul>
+                    <li><a href="tel:+924235761234">📞 042-35761234</a></li>
+                    <li><a href="tel:+923001234567">📱 0300-1234567</a></li>
+                    <li><a href="mailto:info@originofknowledge.edu.pk">✉️ info@originofknowledge.edu.pk</a></li>
+                    <li><a href="#">📍 گلبرگ III، لاہور</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 اوریجن آف نالج انسٹیٹیوٹ۔ جملہ حقوق محفوظ ہیں۔</span>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">رازداری پالیسی</a>
+                <a href="terms.html">شرائط و ضوابط</a>
+                <a href="sitemap.html">سائٹ میپ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ══════════════════════════════════════════════
+        // سکرول پروگریس بار
+        // ══════════════════════════════════════════════
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const s = window.scrollY;
+            const d = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (s / d) * 100 + '%';
+        });
+
+        // ══════════════════════════════════════════════
+        // 🧭 نیویگیشن سکرول اور بیک ٹو ٹاپ بٹن
+        // ══════════════════════════════════════════════
+        const navbar = document.getElementById('navbar');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            // Navbar
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+
+            // Back to Top Button
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // ══════════════════════════════════════════════
+        // موبائل مینیو
+        // ══════════════════════════════════════════════
+        document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('active'));
+        document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('active'));
+
+        // ══════════════════════════════════════════════
+        // Scroll Reveal
+        // ══════════════════════════════════════════════
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    entry.target.querySelectorAll('[data-target]').forEach(c => {
+                        if (!c.classList.contains('counted')) { c.classList.add('counted'); animateCounter(c); }
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ══════════════════════════════════════════════
+        // کاؤنٹر
+        // ══════════════════════════════════════════════
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000; const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+                el.textContent = Math.floor(e * target) + (target >= 100 ? '+' : target === 98 ? '%' : '+');
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // ══════════════════════════════════════════════
+        // ملٹی سٹیپ فارم
+        // ══════════════════════════════════════════════
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function nextStep(step) {
+            // پرانا چھپائیں
+            document.getElementById('step' + currentStep).classList.remove('active');
+
+            // نیا دکھائیں
+            currentStep = step;
+            document.getElementById('step' + currentStep).classList.add('active');
+
+            // پروگریس اپڈیٹ
+            updateProgress();
+
+            // اوپر سکرول
+            document.getElementById('apply-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateProgress() {
+            for (let i = 1; i <= totalSteps; i++) {
+                const pStep = document.getElementById('pStep' + i);
+                pStep.classList.remove('active', 'completed');
+                if (i < currentStep) pStep.classList.add('completed');
+                else if (i === currentStep) pStep.classList.add('active');
+            }
+
+            // فِل لائن
+            const fill = document.getElementById('progressFill');
+            const percent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            fill.style.width = `calc(${100 - percent}% - 80px)`;
+            // RTL ہونے کی وجہ سے right سے شروع ہوتی ہے
+        }
+
+        function submitForm() {
+            // تمام سٹیپس چھپائیں
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('stepSuccess').classList.add('active');
+
+            // پروگریس مکمل
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById('pStep' + i).classList.remove('active');
+                document.getElementById('pStep' + i).classList.add('completed');
+            }
+            document.getElementById('progressFill').style.width = '0px';
+
+            document.getElementById('apply-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ══════════════════════════════════════════════
+        // FAQ ٹوگل
+        // ══════════════════════════════════════════════
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const isActive = item.classList.contains('active');
+
+            // سب بند کریں
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-answer').style.maxHeight = '0';
+            });
+
+            // اگر بند تھا تو کھولیں
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        // ══════════════════════════════════════════════
+        // بٹن ریپل
+        // ══════════════════════════════════════════════
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.cssText = `position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px;animation:ripple 0.6s ease-out forwards;pointer-events:none;`;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `@keyframes ripple{from{transform:scale(0);opacity:1;}to{transform:scale(2.5);opacity:0;}}`;
+        document.head.appendChild(rippleStyle);
+        // ══════════════════════════════════════════════
+        // 👁️ Bi-directional Repeatable Scroll Animation
+        // ══════════════════════════════════════════════
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    // Bi-directional Repeatability: ہر بار غائب ہو
+                    entry.target.classList.remove('visible');
+
+                    // سمت کا تعین (Exit Side)
+                    if (entry.boundingClientRect.top < 0) {
+                        // اوپر سے نکلا (نیچے سکرول کرتے ہوئے) -> اگلی بار اوپر سے آئے گا
+                        entry.target.style.setProperty('--reveal-dist', '-40px');
+                    } else {
+                        // نیچے سے نکلا (اوپر سکرول کرتے ہوئے) -> اگلی بار نیچے سے آئے گا
+                        entry.target.style.setProperty('--reveal-dist', '40px');
+                    }
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ══════════ کسٹم کرسر لاجک ══════════
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorOutline = document.getElementById('cursorOutline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const addHover = () => document.body.classList.add('cursor-hover');
+        const removeHover = () => document.body.classList.remove('cursor-hover');
+
+        const refreshCursorEvents = () => {
+            const interactive = document.querySelectorAll('a, button, input, select, textarea, .card, .step, .nav-logo, .nav-center a, .nav-login-btn, .nav-search-btn, .btn-primary, .btn-secondary');
+            interactive.forEach(el => {
+                el.addEventListener('mouseenter', addHover);
+                el.addEventListener('mouseleave', removeHover);
+            });
+        };
+        refreshCursorEvents();
+
+        // ══════════ NProgress Initialization ══════════
+        NProgress.configure({ showSpinner: false, speed: 600, minimum: 0.3 });
+        NProgress.start();
+        window.addEventListener('load', () => {
+            NProgress.done();
+        });
+
+        // لنکس پر کلک کرنے پر لوڈنگ بار دکھائیں
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') && link.hostname === window.location.hostname && link.getAttribute('target') !== '_blank') {
+                    NProgress.start();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
